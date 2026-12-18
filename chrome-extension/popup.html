@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ca">
+<meta charset="utf-8">
+<title>Routa</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <img src="icons/128.png" alt="">
+  <div>
+    <h1>So per pestanyes</h1>
+    <p id="status" role="status"></p>
+  </div>
+</header>
+<main id="tabs"></main>
+<footer>Per afegir-ne una altra, ves a aquella pestanya i torna a obrir aquest menú.</footer>
+<template id="row">
+  <section>
+    <div class="top">
+      <img class="icon" alt="">
+      <span class="title"></span>
+      <select aria-label="Estil"></select>
+    </div>
+    <div class="bottom">
+      <button class="mute" type="button"></button>
+      <input type="range" min="0" max="3" step="0.05">
+      <output></output>
+    </div>
+    <button class="reset" type="button">Torna al so normal</button>
+  </section>
+</template>
+<script src="chain.js"></script>
+<script src="popup.js"></script>
+</html>

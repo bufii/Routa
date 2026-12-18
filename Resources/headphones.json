@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "wf-1000xm5",
+    "name": "Sony WF-1000XM5",
+    "modelUIDs": ["e63 54c"],
+    "nameContains": ["WF-1000XM5"],
+    "noiseControl": "sony-v2",
+    "presets": [
+      {
+        "name": "Equilibrat",
+        "detail": "Retoc suau: greus més nets i veus més clares.",
+        "source": "AutoEq / DHRME",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 157.0, "gain": -2.4, "q": 0.72},
+          {"type": "PK", "freq": 3598.0, "gain": 2.5, "q": 1.86},
+          {"type": "PK", "freq": 947.0, "gain": 1.1, "q": 1.37},
+          {"type": "PK", "freq": 65.0, "gain": 0.8, "q": 1.19},
+          {"type": "HSC", "freq": 10000.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 6494.0, "gain": 0.9, "q": 4.37},
+          {"type": "PK", "freq": 4822.0, "gain": -1.3, "q": 6.0},
+          {"type": "PK", "freq": 4260.0, "gain": 0.7, "q": 6.0},
+          {"type": "PK", "freq": 1849.0, "gain": -0.3, "q": 3.69}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "Menys greus i més aguts.",
+        "source": "AutoEq / Kazi",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -3.3, "q": 0.7},
+          {"type": "PK", "freq": 161.0, "gain": -2.8, "q": 0.63},
+          {"type": "PK", "freq": 3488.0, "gain": 3.3, "q": 2.33},
+          {"type": "PK", "freq": 1244.0, "gain": 1.3, "q": 0.8},
+          {"type": "PK", "freq": 65.0, "gain": 2.3, "q": 0.94},
+          {"type": "HSC", "freq": 10000.0, "gain": 5.0, "q": 0.7},
+          {"type": "PK", "freq": 9679.0, "gain": -5.0, "q": 4.22},
+          {"type": "PK", "freq": 5050.0, "gain": -1.7, "q": 6.0},
+          {"type": "PK", "freq": 2377.0, "gain": 0.7, "q": 5.99},
+          {"type": "PK", "freq": 9673.0, "gain": 0.1, "q": 6.0}
+        ]
+      },
+      {
+        "name": "Detallat",
+        "detail": "Veus i instruments més presents.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.0, "q": 0.7},
+          {"type": "PK", "freq": 135.0, "gain": -3.3, "q": 0.48},
+          {"type": "PK", "freq": 540.0, "gain": 4.5, "q": 1.53},
+          {"type": "PK", "freq": 399.0, "gain": -0.9, "q": 1.11},
+          {"type": "PK", "freq": 927.0, "gain": 1.4, "q": 1.6},
+          {"type": "HSC", "freq": 10000.0, "gain": 4.8, "q": 0.7},
+          {"type": "PK", "freq": 9764.0, "gain": -3.2, "q": 3.87},
+          {"type": "PK", "freq": 1975.0, "gain": -0.8, "q": 3.15},
+          {"type": "PK", "freq": 10000.0, "gain": 0.3, "q": 3.43},
+          {"type": "PK", "freq": 4313.0, "gain": -1.5, "q": 6.0}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / DHRME",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 157.0, "gain": -2.4, "q": 0.72},
+          {"type": "PK", "freq": 3598.0, "gain": 2.5, "q": 1.86},
+          {"type": "PK", "freq": 947.0, "gain": 1.1, "q": 1.37},
+          {"type": "PK", "freq": 65.0, "gain": 0.8, "q": 1.19},
+          {"type": "HSC", "freq": 10000.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 6494.0, "gain": 0.9, "q": 4.37},
+          {"type": "PK", "freq": 4822.0, "gain": -1.3, "q": 6.0},
+          {"type": "PK", "freq": 4260.0, "gain": 0.7, "q": 6.0},
+          {"type": "PK", "freq": 1849.0, "gain": -0.3, "q": 3.69},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / DHRME",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 157.0, "gain": -2.4, "q": 0.72},
+          {"type": "PK", "freq": 3598.0, "gain": 2.5, "q": 1.86},
+          {"type": "PK", "freq": 947.0, "gain": 1.1, "q": 1.37},
+          {"type": "PK", "freq": 65.0, "gain": 0.8, "q": 1.19},
+          {"type": "HSC", "freq": 10000.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 6494.0, "gain": 0.9, "q": 4.37},
+          {"type": "PK", "freq": 4822.0, "gain": -1.3, "q": 6.0},
+          {"type": "PK", "freq": 4260.0, "gain": 0.7, "q": 6.0},
+          {"type": "PK", "freq": 1849.0, "gain": -0.3, "q": 3.69},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wf-1000xm4",
+    "name": "Sony WF-1000XM4",
+    "modelUIDs": [],
+    "nameContains": ["WF-1000XM4"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 6519.0, "gain": 5.7, "q": 0.94},
+          {"type": "PK", "freq": 185.0, "gain": -3.5, "q": 0.58},
+          {"type": "PK", "freq": 9028.0, "gain": 1.9, "q": 2.38},
+          {"type": "PK", "freq": 415.0, "gain": -1.4, "q": 1.62},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.7, "q": 0.7},
+          {"type": "PK", "freq": 1299.0, "gain": -1.2, "q": 2.84},
+          {"type": "PK", "freq": 872.0, "gain": 0.8, "q": 2.83},
+          {"type": "PK", "freq": 3745.0, "gain": 0.9, "q": 3.06},
+          {"type": "PK", "freq": 4587.0, "gain": -0.7, "q": 4.95}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 6519.0, "gain": 5.7, "q": 0.94},
+          {"type": "PK", "freq": 185.0, "gain": -3.5, "q": 0.58},
+          {"type": "PK", "freq": 9028.0, "gain": 1.9, "q": 2.38},
+          {"type": "PK", "freq": 415.0, "gain": -1.4, "q": 1.62},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.7, "q": 0.7},
+          {"type": "PK", "freq": 1299.0, "gain": -1.2, "q": 2.84},
+          {"type": "PK", "freq": 872.0, "gain": 0.8, "q": 2.83},
+          {"type": "PK", "freq": 3745.0, "gain": 0.9, "q": 3.06},
+          {"type": "PK", "freq": 4587.0, "gain": -0.7, "q": 4.95},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 6519.0, "gain": 5.7, "q": 0.94},
+          {"type": "PK", "freq": 185.0, "gain": -3.5, "q": 0.58},
+          {"type": "PK", "freq": 9028.0, "gain": 1.9, "q": 2.38},
+          {"type": "PK", "freq": 415.0, "gain": -1.4, "q": 1.62},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.7, "q": 0.7},
+          {"type": "PK", "freq": 1299.0, "gain": -1.2, "q": 2.84},
+          {"type": "PK", "freq": 872.0, "gain": 0.8, "q": 2.83},
+          {"type": "PK", "freq": 3745.0, "gain": 0.9, "q": 3.06},
+          {"type": "PK", "freq": 4587.0, "gain": -0.7, "q": 4.95},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -0.1, "q": 0.7},
+          {"type": "PK", "freq": 6519.0, "gain": 5.7, "q": 0.94},
+          {"type": "PK", "freq": 185.0, "gain": -3.5, "q": 0.58},
+          {"type": "PK", "freq": 9028.0, "gain": 1.9, "q": 2.38},
+          {"type": "PK", "freq": 415.0, "gain": -1.4, "q": 1.62},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.7, "q": 0.7},
+          {"type": "PK", "freq": 1299.0, "gain": -1.2, "q": 2.84},
+          {"type": "PK", "freq": 872.0, "gain": 0.8, "q": 2.83},
+          {"type": "PK", "freq": 3745.0, "gain": 0.9, "q": 3.06},
+          {"type": "PK", "freq": 4587.0, "gain": -0.7, "q": 4.95},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wf-c700n",
+    "name": "Sony WF-C700N",
+    "modelUIDs": [],
+    "nameContains": ["WF-C700N"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 7.5, "q": 0.7},
+          {"type": "PK", "freq": 4513.0, "gain": 2.2, "q": 1.15},
+          {"type": "PK", "freq": 1318.0, "gain": -2.5, "q": 1.79},
+          {"type": "PK", "freq": 44.0, "gain": -9.3, "q": 0.49},
+          {"type": "PK", "freq": 640.0, "gain": 1.2, "q": 1.08},
+          {"type": "HSC", "freq": 10000.0, "gain": 6.5, "q": 0.7},
+          {"type": "PK", "freq": 9238.0, "gain": -4.5, "q": 2.54},
+          {"type": "PK", "freq": 2641.0, "gain": 0.6, "q": 3.25},
+          {"type": "PK", "freq": 3992.0, "gain": -0.6, "q": 3.63},
+          {"type": "PK", "freq": 5588.0, "gain": 0.9, "q": 4.62}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 7.5, "q": 0.7},
+          {"type": "PK", "freq": 4513.0, "gain": 2.2, "q": 1.15},
+          {"type": "PK", "freq": 1318.0, "gain": -2.5, "q": 1.79},
+          {"type": "PK", "freq": 44.0, "gain": -9.3, "q": 0.49},
+          {"type": "PK", "freq": 640.0, "gain": 1.2, "q": 1.08},
+          {"type": "HSC", "freq": 10000.0, "gain": 6.5, "q": 0.7},
+          {"type": "PK", "freq": 9238.0, "gain": -4.5, "q": 2.54},
+          {"type": "PK", "freq": 2641.0, "gain": 0.6, "q": 3.25},
+          {"type": "PK", "freq": 3992.0, "gain": -0.6, "q": 3.63},
+          {"type": "PK", "freq": 5588.0, "gain": 0.9, "q": 4.62},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 7.5, "q": 0.7},
+          {"type": "PK", "freq": 4513.0, "gain": 2.2, "q": 1.15},
+          {"type": "PK", "freq": 1318.0, "gain": -2.5, "q": 1.79},
+          {"type": "PK", "freq": 44.0, "gain": -9.3, "q": 0.49},
+          {"type": "PK", "freq": 640.0, "gain": 1.2, "q": 1.08},
+          {"type": "HSC", "freq": 10000.0, "gain": 6.5, "q": 0.7},
+          {"type": "PK", "freq": 9238.0, "gain": -4.5, "q": 2.54},
+          {"type": "PK", "freq": 2641.0, "gain": 0.6, "q": 3.25},
+          {"type": "PK", "freq": 3992.0, "gain": -0.6, "q": 3.63},
+          {"type": "PK", "freq": 5588.0, "gain": 0.9, "q": 4.62},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 7.5, "q": 0.7},
+          {"type": "PK", "freq": 4513.0, "gain": 2.2, "q": 1.15},
+          {"type": "PK", "freq": 1318.0, "gain": -2.5, "q": 1.79},
+          {"type": "PK", "freq": 44.0, "gain": -9.3, "q": 0.49},
+          {"type": "PK", "freq": 640.0, "gain": 1.2, "q": 1.08},
+          {"type": "HSC", "freq": 10000.0, "gain": 6.5, "q": 0.7},
+          {"type": "PK", "freq": 9238.0, "gain": -4.5, "q": 2.54},
+          {"type": "PK", "freq": 2641.0, "gain": 0.6, "q": 3.25},
+          {"type": "PK", "freq": 3992.0, "gain": -0.6, "q": 3.63},
+          {"type": "PK", "freq": 5588.0, "gain": 0.9, "q": 4.62},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wf-c500",
+    "name": "Sony WF-C500",
+    "modelUIDs": [],
+    "nameContains": ["WF-C500"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 2846.0, "gain": -4.4, "q": 2.29},
+          {"type": "PK", "freq": 4838.0, "gain": 4.8, "q": 3.42},
+          {"type": "PK", "freq": 77.0, "gain": 3.3, "q": 0.79},
+          {"type": "PK", "freq": 762.0, "gain": 2.4, "q": 2.44},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 7171.0, "gain": -3.7, "q": 2.69},
+          {"type": "PK", "freq": 5820.0, "gain": 3.4, "q": 4.45},
+          {"type": "PK", "freq": 1231.0, "gain": -1.3, "q": 4.94},
+          {"type": "PK", "freq": 9824.0, "gain": 0.2, "q": 5.64}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 2846.0, "gain": -4.4, "q": 2.29},
+          {"type": "PK", "freq": 4838.0, "gain": 4.8, "q": 3.42},
+          {"type": "PK", "freq": 77.0, "gain": 3.3, "q": 0.79},
+          {"type": "PK", "freq": 762.0, "gain": 2.4, "q": 2.44},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 7171.0, "gain": -3.7, "q": 2.69},
+          {"type": "PK", "freq": 5820.0, "gain": 3.4, "q": 4.45},
+          {"type": "PK", "freq": 1231.0, "gain": -1.3, "q": 4.94},
+          {"type": "PK", "freq": 9824.0, "gain": 0.2, "q": 5.64},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 2846.0, "gain": -4.4, "q": 2.29},
+          {"type": "PK", "freq": 4838.0, "gain": 4.8, "q": 3.42},
+          {"type": "PK", "freq": 77.0, "gain": 3.3, "q": 0.79},
+          {"type": "PK", "freq": 762.0, "gain": 2.4, "q": 2.44},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 7171.0, "gain": -3.7, "q": 2.69},
+          {"type": "PK", "freq": 5820.0, "gain": 3.4, "q": 4.45},
+          {"type": "PK", "freq": 1231.0, "gain": -1.3, "q": 4.94},
+          {"type": "PK", "freq": 9824.0, "gain": 0.2, "q": 5.64},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 2846.0, "gain": -4.4, "q": 2.29},
+          {"type": "PK", "freq": 4838.0, "gain": 4.8, "q": 3.42},
+          {"type": "PK", "freq": 77.0, "gain": 3.3, "q": 0.79},
+          {"type": "PK", "freq": 762.0, "gain": 2.4, "q": 2.44},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.2, "q": 0.7},
+          {"type": "PK", "freq": 7171.0, "gain": -3.7, "q": 2.69},
+          {"type": "PK", "freq": 5820.0, "gain": 3.4, "q": 4.45},
+          {"type": "PK", "freq": 1231.0, "gain": -1.3, "q": 4.94},
+          {"type": "PK", "freq": 9824.0, "gain": 0.2, "q": 5.64},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wh-1000xm6",
+    "name": "Sony WH-1000XM6",
+    "modelUIDs": [],
+    "nameContains": ["WH-1000XM6"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.0, "q": 0.7},
+          {"type": "PK", "freq": 181.0, "gain": -2.7, "q": 0.79},
+          {"type": "PK", "freq": 7457.0, "gain": 5.2, "q": 1.98},
+          {"type": "PK", "freq": 1298.0, "gain": 4.2, "q": 1.37},
+          {"type": "PK", "freq": 2112.0, "gain": -2.9, "q": 1.13},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.1, "q": 0.7},
+          {"type": "PK", "freq": 53.0, "gain": 0.6, "q": 1.86},
+          {"type": "PK", "freq": 637.0, "gain": -0.9, "q": 3.67},
+          {"type": "PK", "freq": 840.0, "gain": 0.9, "q": 4.2},
+          {"type": "PK", "freq": 93.0, "gain": -0.2, "q": 1.45}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.0, "q": 0.7},
+          {"type": "PK", "freq": 181.0, "gain": -2.7, "q": 0.79},
+          {"type": "PK", "freq": 7457.0, "gain": 5.2, "q": 1.98},
+          {"type": "PK", "freq": 1298.0, "gain": 4.2, "q": 1.37},
+          {"type": "PK", "freq": 2112.0, "gain": -2.9, "q": 1.13},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.1, "q": 0.7},
+          {"type": "PK", "freq": 53.0, "gain": 0.6, "q": 1.86},
+          {"type": "PK", "freq": 637.0, "gain": -0.9, "q": 3.67},
+          {"type": "PK", "freq": 840.0, "gain": 0.9, "q": 4.2},
+          {"type": "PK", "freq": 93.0, "gain": -0.2, "q": 1.45},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.0, "q": 0.7},
+          {"type": "PK", "freq": 181.0, "gain": -2.7, "q": 0.79},
+          {"type": "PK", "freq": 7457.0, "gain": 5.2, "q": 1.98},
+          {"type": "PK", "freq": 1298.0, "gain": 4.2, "q": 1.37},
+          {"type": "PK", "freq": 2112.0, "gain": -2.9, "q": 1.13},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.1, "q": 0.7},
+          {"type": "PK", "freq": 53.0, "gain": 0.6, "q": 1.86},
+          {"type": "PK", "freq": 637.0, "gain": -0.9, "q": 3.67},
+          {"type": "PK", "freq": 840.0, "gain": 0.9, "q": 4.2},
+          {"type": "PK", "freq": 93.0, "gain": -0.2, "q": 1.45},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.0, "q": 0.7},
+          {"type": "PK", "freq": 181.0, "gain": -2.7, "q": 0.79},
+          {"type": "PK", "freq": 7457.0, "gain": 5.2, "q": 1.98},
+          {"type": "PK", "freq": 1298.0, "gain": 4.2, "q": 1.37},
+          {"type": "PK", "freq": 2112.0, "gain": -2.9, "q": 1.13},
+          {"type": "HSC", "freq": 10000.0, "gain": -4.1, "q": 0.7},
+          {"type": "PK", "freq": 53.0, "gain": 0.6, "q": 1.86},
+          {"type": "PK", "freq": 637.0, "gain": -0.9, "q": 3.67},
+          {"type": "PK", "freq": 840.0, "gain": 0.9, "q": 4.2},
+          {"type": "PK", "freq": 93.0, "gain": -0.2, "q": 1.45},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wh-1000xm5",
+    "name": "Sony WH-1000XM5",
+    "modelUIDs": [],
+    "nameContains": ["WH-1000XM5"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.4, "q": 0.7},
+          {"type": "PK", "freq": 162.0, "gain": -4.9, "q": 0.77},
+          {"type": "PK", "freq": 1069.0, "gain": 4.5, "q": 0.64},
+          {"type": "PK", "freq": 1672.0, "gain": -3.6, "q": 2.91},
+          {"type": "PK", "freq": 72.0, "gain": 1.7, "q": 1.77},
+          {"type": "HSC", "freq": 10000.0, "gain": 4.2, "q": 0.7},
+          {"type": "PK", "freq": 3359.0, "gain": -2.2, "q": 3.34},
+          {"type": "PK", "freq": 2550.0, "gain": 1.9, "q": 5.34},
+          {"type": "PK", "freq": 5848.0, "gain": 1.3, "q": 5.58},
+          {"type": "PK", "freq": 884.0, "gain": -0.7, "q": 4.97}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.4, "q": 0.7},
+          {"type": "PK", "freq": 162.0, "gain": -4.9, "q": 0.77},
+          {"type": "PK", "freq": 1069.0, "gain": 4.5, "q": 0.64},
+          {"type": "PK", "freq": 1672.0, "gain": -3.6, "q": 2.91},
+          {"type": "PK", "freq": 72.0, "gain": 1.7, "q": 1.77},
+          {"type": "HSC", "freq": 10000.0, "gain": 4.2, "q": 0.7},
+          {"type": "PK", "freq": 3359.0, "gain": -2.2, "q": 3.34},
+          {"type": "PK", "freq": 2550.0, "gain": 1.9, "q": 5.34},
+          {"type": "PK", "freq": 5848.0, "gain": 1.3, "q": 5.58},
+          {"type": "PK", "freq": 884.0, "gain": -0.7, "q": 4.97},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.4, "q": 0.7},
+          {"type": "PK", "freq": 162.0, "gain": -4.9, "q": 0.77},
+          {"type": "PK", "freq": 1069.0, "gain": 4.5, "q": 0.64},
+          {"type": "PK", "freq": 1672.0, "gain": -3.6, "q": 2.91},
+          {"type": "PK", "freq": 72.0, "gain": 1.7, "q": 1.77},
+          {"type": "HSC", "freq": 10000.0, "gain": 4.2, "q": 0.7},
+          {"type": "PK", "freq": 3359.0, "gain": -2.2, "q": 3.34},
+          {"type": "PK", "freq": 2550.0, "gain": 1.9, "q": 5.34},
+          {"type": "PK", "freq": 5848.0, "gain": 1.3, "q": 5.58},
+          {"type": "PK", "freq": 884.0, "gain": -0.7, "q": 4.97},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.4, "q": 0.7},
+          {"type": "PK", "freq": 162.0, "gain": -4.9, "q": 0.77},
+          {"type": "PK", "freq": 1069.0, "gain": 4.5, "q": 0.64},
+          {"type": "PK", "freq": 1672.0, "gain": -3.6, "q": 2.91},
+          {"type": "PK", "freq": 72.0, "gain": 1.7, "q": 1.77},
+          {"type": "HSC", "freq": 10000.0, "gain": 4.2, "q": 0.7},
+          {"type": "PK", "freq": 3359.0, "gain": -2.2, "q": 3.34},
+          {"type": "PK", "freq": 2550.0, "gain": 1.9, "q": 5.34},
+          {"type": "PK", "freq": 5848.0, "gain": 1.3, "q": 5.58},
+          {"type": "PK", "freq": 884.0, "gain": -0.7, "q": 4.97},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wh-1000xm4",
+    "name": "Sony WH-1000XM4",
+    "modelUIDs": [],
+    "nameContains": ["WH-1000XM4"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.9, "q": 0.7},
+          {"type": "PK", "freq": 139.0, "gain": -5.3, "q": 1.01},
+          {"type": "PK", "freq": 2221.0, "gain": 6.3, "q": 2.85},
+          {"type": "PK", "freq": 728.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 66.0, "gain": 1.5, "q": 1.28},
+          {"type": "HSC", "freq": 10000.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 8894.0, "gain": -3.2, "q": 1.78},
+          {"type": "PK", "freq": 5132.0, "gain": -2.7, "q": 6.0},
+          {"type": "PK", "freq": 6359.0, "gain": 2.5, "q": 5.99},
+          {"type": "PK", "freq": 585.0, "gain": -0.7, "q": 3.91}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.9, "q": 0.7},
+          {"type": "PK", "freq": 139.0, "gain": -5.3, "q": 1.01},
+          {"type": "PK", "freq": 2221.0, "gain": 6.3, "q": 2.85},
+          {"type": "PK", "freq": 728.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 66.0, "gain": 1.5, "q": 1.28},
+          {"type": "HSC", "freq": 10000.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 8894.0, "gain": -3.2, "q": 1.78},
+          {"type": "PK", "freq": 5132.0, "gain": -2.7, "q": 6.0},
+          {"type": "PK", "freq": 6359.0, "gain": 2.5, "q": 5.99},
+          {"type": "PK", "freq": 585.0, "gain": -0.7, "q": 3.91},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.9, "q": 0.7},
+          {"type": "PK", "freq": 139.0, "gain": -5.3, "q": 1.01},
+          {"type": "PK", "freq": 2221.0, "gain": 6.3, "q": 2.85},
+          {"type": "PK", "freq": 728.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 66.0, "gain": 1.5, "q": 1.28},
+          {"type": "HSC", "freq": 10000.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 8894.0, "gain": -3.2, "q": 1.78},
+          {"type": "PK", "freq": 5132.0, "gain": -2.7, "q": 6.0},
+          {"type": "PK", "freq": 6359.0, "gain": 2.5, "q": 5.99},
+          {"type": "PK", "freq": 585.0, "gain": -0.7, "q": 3.91},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.9, "q": 0.7},
+          {"type": "PK", "freq": 139.0, "gain": -5.3, "q": 1.01},
+          {"type": "PK", "freq": 2221.0, "gain": 6.3, "q": 2.85},
+          {"type": "PK", "freq": 728.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 66.0, "gain": 1.5, "q": 1.28},
+          {"type": "HSC", "freq": 10000.0, "gain": 2.0, "q": 0.7},
+          {"type": "PK", "freq": 8894.0, "gain": -3.2, "q": 1.78},
+          {"type": "PK", "freq": 5132.0, "gain": -2.7, "q": 6.0},
+          {"type": "PK", "freq": 6359.0, "gain": 2.5, "q": 5.99},
+          {"type": "PK", "freq": 585.0, "gain": -0.7, "q": 3.91},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wh-ch720n",
+    "name": "Sony WH-CH720N",
+    "modelUIDs": [],
+    "nameContains": ["WH-CH720N"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.4, "q": 0.7},
+          {"type": "PK", "freq": 152.0, "gain": -5.9, "q": 1.16},
+          {"type": "PK", "freq": 1296.0, "gain": 6.6, "q": 1.16},
+          {"type": "PK", "freq": 4381.0, "gain": 8.8, "q": 1.34},
+          {"type": "PK", "freq": 8912.0, "gain": -5.6, "q": 0.18},
+          {"type": "HSC", "freq": 10000.0, "gain": 10.5, "q": 0.7},
+          {"type": "PK", "freq": 419.0, "gain": 3.1, "q": 2.95},
+          {"type": "PK", "freq": 10000.0, "gain": -5.1, "q": 1.66},
+          {"type": "PK", "freq": 299.0, "gain": -1.5, "q": 1.98},
+          {"type": "PK", "freq": 504.0, "gain": 0.2, "q": 2.46}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.4, "q": 0.7},
+          {"type": "PK", "freq": 152.0, "gain": -5.9, "q": 1.16},
+          {"type": "PK", "freq": 1296.0, "gain": 6.6, "q": 1.16},
+          {"type": "PK", "freq": 4381.0, "gain": 8.8, "q": 1.34},
+          {"type": "PK", "freq": 8912.0, "gain": -5.6, "q": 0.18},
+          {"type": "HSC", "freq": 10000.0, "gain": 10.5, "q": 0.7},
+          {"type": "PK", "freq": 419.0, "gain": 3.1, "q": 2.95},
+          {"type": "PK", "freq": 10000.0, "gain": -5.1, "q": 1.66},
+          {"type": "PK", "freq": 299.0, "gain": -1.5, "q": 1.98},
+          {"type": "PK", "freq": 504.0, "gain": 0.2, "q": 2.46},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.4, "q": 0.7},
+          {"type": "PK", "freq": 152.0, "gain": -5.9, "q": 1.16},
+          {"type": "PK", "freq": 1296.0, "gain": 6.6, "q": 1.16},
+          {"type": "PK", "freq": 4381.0, "gain": 8.8, "q": 1.34},
+          {"type": "PK", "freq": 8912.0, "gain": -5.6, "q": 0.18},
+          {"type": "HSC", "freq": 10000.0, "gain": 10.5, "q": 0.7},
+          {"type": "PK", "freq": 419.0, "gain": 3.1, "q": 2.95},
+          {"type": "PK", "freq": 10000.0, "gain": -5.1, "q": 1.66},
+          {"type": "PK", "freq": 299.0, "gain": -1.5, "q": 1.98},
+          {"type": "PK", "freq": 504.0, "gain": 0.2, "q": 2.46},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.4, "q": 0.7},
+          {"type": "PK", "freq": 152.0, "gain": -5.9, "q": 1.16},
+          {"type": "PK", "freq": 1296.0, "gain": 6.6, "q": 1.16},
+          {"type": "PK", "freq": 4381.0, "gain": 8.8, "q": 1.34},
+          {"type": "PK", "freq": 8912.0, "gain": -5.6, "q": 0.18},
+          {"type": "HSC", "freq": 10000.0, "gain": 10.5, "q": 0.7},
+          {"type": "PK", "freq": 419.0, "gain": 3.1, "q": 2.95},
+          {"type": "PK", "freq": 10000.0, "gain": -5.1, "q": 1.66},
+          {"type": "PK", "freq": 299.0, "gain": -1.5, "q": 1.98},
+          {"type": "PK", "freq": 504.0, "gain": 0.2, "q": 2.46},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wh-ch520",
+    "name": "Sony WH-CH520",
+    "modelUIDs": ["ead 54c"],
+    "nameContains": ["WH-CH520"],
+    "noiseControl": "sony",
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.4, "q": 0.7},
+          {"type": "PK", "freq": 5060.0, "gain": 7.1, "q": 2.23},
+          {"type": "PK", "freq": 64.0, "gain": -6.4, "q": 0.83},
+          {"type": "PK", "freq": 3013.0, "gain": -3.9, "q": 3.47},
+          {"type": "PK", "freq": 871.0, "gain": -0.8, "q": 1.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -3.2, "q": 0.7},
+          {"type": "PK", "freq": 9568.0, "gain": -1.7, "q": 1.47},
+          {"type": "PK", "freq": 6627.0, "gain": 2.9, "q": 5.95},
+          {"type": "PK", "freq": 1837.0, "gain": 1.5, "q": 4.58},
+          {"type": "PK", "freq": 386.0, "gain": 0.7, "q": 4.78}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.4, "q": 0.7},
+          {"type": "PK", "freq": 5060.0, "gain": 7.1, "q": 2.23},
+          {"type": "PK", "freq": 64.0, "gain": -6.4, "q": 0.83},
+          {"type": "PK", "freq": 3013.0, "gain": -3.9, "q": 3.47},
+          {"type": "PK", "freq": 871.0, "gain": -0.8, "q": 1.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -3.2, "q": 0.7},
+          {"type": "PK", "freq": 9568.0, "gain": -1.7, "q": 1.47},
+          {"type": "PK", "freq": 6627.0, "gain": 2.9, "q": 5.95},
+          {"type": "PK", "freq": 1837.0, "gain": 1.5, "q": 4.58},
+          {"type": "PK", "freq": 386.0, "gain": 0.7, "q": 4.78},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.4, "q": 0.7},
+          {"type": "PK", "freq": 5060.0, "gain": 7.1, "q": 2.23},
+          {"type": "PK", "freq": 64.0, "gain": -6.4, "q": 0.83},
+          {"type": "PK", "freq": 3013.0, "gain": -3.9, "q": 3.47},
+          {"type": "PK", "freq": 871.0, "gain": -0.8, "q": 1.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -3.2, "q": 0.7},
+          {"type": "PK", "freq": 9568.0, "gain": -1.7, "q": 1.47},
+          {"type": "PK", "freq": 6627.0, "gain": 2.9, "q": 5.95},
+          {"type": "PK", "freq": 1837.0, "gain": 1.5, "q": 4.58},
+          {"type": "PK", "freq": 386.0, "gain": 0.7, "q": 4.78},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.4, "q": 0.7},
+          {"type": "PK", "freq": 5060.0, "gain": 7.1, "q": 2.23},
+          {"type": "PK", "freq": 64.0, "gain": -6.4, "q": 0.83},
+          {"type": "PK", "freq": 3013.0, "gain": -3.9, "q": 3.47},
+          {"type": "PK", "freq": 871.0, "gain": -0.8, "q": 1.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -3.2, "q": 0.7},
+          {"type": "PK", "freq": 9568.0, "gain": -1.7, "q": 1.47},
+          {"type": "PK", "freq": 6627.0, "gain": 2.9, "q": 5.95},
+          {"type": "PK", "freq": 1837.0, "gain": 1.5, "q": 4.58},
+          {"type": "PK", "freq": 386.0, "gain": 0.7, "q": 4.78},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airpods-2",
+    "name": "Apple AirPods (2a gen.)",
+    "modelUIDs": ["200f 4c", "2002 4c"],
+    "nameContains": [],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.8, "q": 0.7},
+          {"type": "PK", "freq": 5446.0, "gain": -6.5, "q": 0.18},
+          {"type": "PK", "freq": 2138.0, "gain": 8.3, "q": 0.3},
+          {"type": "PK", "freq": 89.0, "gain": 1.5, "q": 0.98},
+          {"type": "PK", "freq": 2124.0, "gain": -6.3, "q": 1.11},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.5, "q": 0.7},
+          {"type": "PK", "freq": 4173.0, "gain": 1.4, "q": 2.74},
+          {"type": "PK", "freq": 5484.0, "gain": -1.6, "q": 6.0},
+          {"type": "PK", "freq": 2846.0, "gain": -0.9, "q": 4.81},
+          {"type": "PK", "freq": 240.0, "gain": 0.2, "q": 1.68}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.8, "q": 0.7},
+          {"type": "PK", "freq": 5446.0, "gain": -6.5, "q": 0.18},
+          {"type": "PK", "freq": 2138.0, "gain": 8.3, "q": 0.3},
+          {"type": "PK", "freq": 89.0, "gain": 1.5, "q": 0.98},
+          {"type": "PK", "freq": 2124.0, "gain": -6.3, "q": 1.11},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.5, "q": 0.7},
+          {"type": "PK", "freq": 4173.0, "gain": 1.4, "q": 2.74},
+          {"type": "PK", "freq": 5484.0, "gain": -1.6, "q": 6.0},
+          {"type": "PK", "freq": 2846.0, "gain": -0.9, "q": 4.81},
+          {"type": "PK", "freq": 240.0, "gain": 0.2, "q": 1.68},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.8, "q": 0.7},
+          {"type": "PK", "freq": 5446.0, "gain": -6.5, "q": 0.18},
+          {"type": "PK", "freq": 2138.0, "gain": 8.3, "q": 0.3},
+          {"type": "PK", "freq": 89.0, "gain": 1.5, "q": 0.98},
+          {"type": "PK", "freq": 2124.0, "gain": -6.3, "q": 1.11},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.5, "q": 0.7},
+          {"type": "PK", "freq": 4173.0, "gain": 1.4, "q": 2.74},
+          {"type": "PK", "freq": 5484.0, "gain": -1.6, "q": 6.0},
+          {"type": "PK", "freq": 2846.0, "gain": -0.9, "q": 4.81},
+          {"type": "PK", "freq": 240.0, "gain": 0.2, "q": 1.68},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 5.8, "q": 0.7},
+          {"type": "PK", "freq": 5446.0, "gain": -6.5, "q": 0.18},
+          {"type": "PK", "freq": 2138.0, "gain": 8.3, "q": 0.3},
+          {"type": "PK", "freq": 89.0, "gain": 1.5, "q": 0.98},
+          {"type": "PK", "freq": 2124.0, "gain": -6.3, "q": 1.11},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.5, "q": 0.7},
+          {"type": "PK", "freq": 4173.0, "gain": 1.4, "q": 2.74},
+          {"type": "PK", "freq": 5484.0, "gain": -1.6, "q": 6.0},
+          {"type": "PK", "freq": 2846.0, "gain": -0.9, "q": 4.81},
+          {"type": "PK", "freq": 240.0, "gain": 0.2, "q": 1.68},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airpods-3",
+    "name": "Apple AirPods (3a gen.)",
+    "modelUIDs": ["2013 4c"],
+    "nameContains": [],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 6.9, "q": 0.7},
+          {"type": "PK", "freq": 1838.0, "gain": -3.9, "q": 2.08},
+          {"type": "PK", "freq": 3879.0, "gain": 2.5, "q": 2.13},
+          {"type": "PK", "freq": 64.0, "gain": -5.0, "q": 0.96},
+          {"type": "PK", "freq": 43.0, "gain": 2.7, "q": 3.38},
+          {"type": "HSC", "freq": 10000.0, "gain": 5.5, "q": 0.7},
+          {"type": "PK", "freq": 9961.0, "gain": 2.4, "q": 1.61},
+          {"type": "PK", "freq": 6052.0, "gain": -2.7, "q": 3.91},
+          {"type": "PK", "freq": 724.0, "gain": 1.9, "q": 2.8},
+          {"type": "PK", "freq": 420.0, "gain": -0.6, "q": 1.89}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 6.9, "q": 0.7},
+          {"type": "PK", "freq": 1838.0, "gain": -3.9, "q": 2.08},
+          {"type": "PK", "freq": 3879.0, "gain": 2.5, "q": 2.13},
+          {"type": "PK", "freq": 64.0, "gain": -5.0, "q": 0.96},
+          {"type": "PK", "freq": 43.0, "gain": 2.7, "q": 3.38},
+          {"type": "HSC", "freq": 10000.0, "gain": 5.5, "q": 0.7},
+          {"type": "PK", "freq": 9961.0, "gain": 2.4, "q": 1.61},
+          {"type": "PK", "freq": 6052.0, "gain": -2.7, "q": 3.91},
+          {"type": "PK", "freq": 724.0, "gain": 1.9, "q": 2.8},
+          {"type": "PK", "freq": 420.0, "gain": -0.6, "q": 1.89},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 6.9, "q": 0.7},
+          {"type": "PK", "freq": 1838.0, "gain": -3.9, "q": 2.08},
+          {"type": "PK", "freq": 3879.0, "gain": 2.5, "q": 2.13},
+          {"type": "PK", "freq": 64.0, "gain": -5.0, "q": 0.96},
+          {"type": "PK", "freq": 43.0, "gain": 2.7, "q": 3.38},
+          {"type": "HSC", "freq": 10000.0, "gain": 5.5, "q": 0.7},
+          {"type": "PK", "freq": 9961.0, "gain": 2.4, "q": 1.61},
+          {"type": "PK", "freq": 6052.0, "gain": -2.7, "q": 3.91},
+          {"type": "PK", "freq": 724.0, "gain": 1.9, "q": 2.8},
+          {"type": "PK", "freq": 420.0, "gain": -0.6, "q": 1.89},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 6.9, "q": 0.7},
+          {"type": "PK", "freq": 1838.0, "gain": -3.9, "q": 2.08},
+          {"type": "PK", "freq": 3879.0, "gain": 2.5, "q": 2.13},
+          {"type": "PK", "freq": 64.0, "gain": -5.0, "q": 0.96},
+          {"type": "PK", "freq": 43.0, "gain": 2.7, "q": 3.38},
+          {"type": "HSC", "freq": 10000.0, "gain": 5.5, "q": 0.7},
+          {"type": "PK", "freq": 9961.0, "gain": 2.4, "q": 1.61},
+          {"type": "PK", "freq": 6052.0, "gain": -2.7, "q": 3.91},
+          {"type": "PK", "freq": 724.0, "gain": 1.9, "q": 2.8},
+          {"type": "PK", "freq": 420.0, "gain": -0.6, "q": 1.89},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airpods-4",
+    "name": "Apple AirPods 4",
+    "modelUIDs": ["2019 4c"],
+    "nameContains": ["AirPods"],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 11.4, "q": 0.7},
+          {"type": "PK", "freq": 4622.0, "gain": 6.0, "q": 1.39},
+          {"type": "PK", "freq": 49.0, "gain": -11.7, "q": 0.39},
+          {"type": "PK", "freq": 1277.0, "gain": -2.6, "q": 0.86},
+          {"type": "PK", "freq": 3036.0, "gain": 4.1, "q": 2.43},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.9, "q": 0.7},
+          {"type": "PK", "freq": 354.0, "gain": -1.4, "q": 1.5},
+          {"type": "PK", "freq": 176.0, "gain": 1.5, "q": 2.04},
+          {"type": "PK", "freq": 618.0, "gain": 1.0, "q": 2.35},
+          {"type": "PK", "freq": 106.0, "gain": -0.9, "q": 2.47}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 11.4, "q": 0.7},
+          {"type": "PK", "freq": 4622.0, "gain": 6.0, "q": 1.39},
+          {"type": "PK", "freq": 49.0, "gain": -11.7, "q": 0.39},
+          {"type": "PK", "freq": 1277.0, "gain": -2.6, "q": 0.86},
+          {"type": "PK", "freq": 3036.0, "gain": 4.1, "q": 2.43},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.9, "q": 0.7},
+          {"type": "PK", "freq": 354.0, "gain": -1.4, "q": 1.5},
+          {"type": "PK", "freq": 176.0, "gain": 1.5, "q": 2.04},
+          {"type": "PK", "freq": 618.0, "gain": 1.0, "q": 2.35},
+          {"type": "PK", "freq": 106.0, "gain": -0.9, "q": 2.47},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 11.4, "q": 0.7},
+          {"type": "PK", "freq": 4622.0, "gain": 6.0, "q": 1.39},
+          {"type": "PK", "freq": 49.0, "gain": -11.7, "q": 0.39},
+          {"type": "PK", "freq": 1277.0, "gain": -2.6, "q": 0.86},
+          {"type": "PK", "freq": 3036.0, "gain": 4.1, "q": 2.43},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.9, "q": 0.7},
+          {"type": "PK", "freq": 354.0, "gain": -1.4, "q": 1.5},
+          {"type": "PK", "freq": 176.0, "gain": 1.5, "q": 2.04},
+          {"type": "PK", "freq": 618.0, "gain": 1.0, "q": 2.35},
+          {"type": "PK", "freq": 106.0, "gain": -0.9, "q": 2.47},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 11.4, "q": 0.7},
+          {"type": "PK", "freq": 4622.0, "gain": 6.0, "q": 1.39},
+          {"type": "PK", "freq": 49.0, "gain": -11.7, "q": 0.39},
+          {"type": "PK", "freq": 1277.0, "gain": -2.6, "q": 0.86},
+          {"type": "PK", "freq": 3036.0, "gain": 4.1, "q": 2.43},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.9, "q": 0.7},
+          {"type": "PK", "freq": 354.0, "gain": -1.4, "q": 1.5},
+          {"type": "PK", "freq": 176.0, "gain": 1.5, "q": 2.04},
+          {"type": "PK", "freq": 618.0, "gain": 1.0, "q": 2.35},
+          {"type": "PK", "freq": 106.0, "gain": -0.9, "q": 2.47},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airpods-pro",
+    "name": "Apple AirPods Pro (1a gen.)",
+    "modelUIDs": ["200e 4c"],
+    "nameContains": [],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 3.2, "q": 0.7},
+          {"type": "PK", "freq": 436.0, "gain": -2.6, "q": 0.9},
+          {"type": "PK", "freq": 4595.0, "gain": 2.6, "q": 2.54},
+          {"type": "PK", "freq": 918.0, "gain": 2.4, "q": 2.14},
+          {"type": "PK", "freq": 142.0, "gain": 0.7, "q": 1.41},
+          {"type": "HSC", "freq": 10000.0, "gain": -7.0, "q": 0.7},
+          {"type": "PK", "freq": 48.0, "gain": -0.4, "q": 1.62},
+          {"type": "PK", "freq": 2445.0, "gain": 0.8, "q": 2.39},
+          {"type": "PK", "freq": 1548.0, "gain": -0.5, "q": 3.19},
+          {"type": "PK", "freq": 5376.0, "gain": 0.8, "q": 6.0}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 3.2, "q": 0.7},
+          {"type": "PK", "freq": 436.0, "gain": -2.6, "q": 0.9},
+          {"type": "PK", "freq": 4595.0, "gain": 2.6, "q": 2.54},
+          {"type": "PK", "freq": 918.0, "gain": 2.4, "q": 2.14},
+          {"type": "PK", "freq": 142.0, "gain": 0.7, "q": 1.41},
+          {"type": "HSC", "freq": 10000.0, "gain": -7.0, "q": 0.7},
+          {"type": "PK", "freq": 48.0, "gain": -0.4, "q": 1.62},
+          {"type": "PK", "freq": 2445.0, "gain": 0.8, "q": 2.39},
+          {"type": "PK", "freq": 1548.0, "gain": -0.5, "q": 3.19},
+          {"type": "PK", "freq": 5376.0, "gain": 0.8, "q": 6.0},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 3.2, "q": 0.7},
+          {"type": "PK", "freq": 436.0, "gain": -2.6, "q": 0.9},
+          {"type": "PK", "freq": 4595.0, "gain": 2.6, "q": 2.54},
+          {"type": "PK", "freq": 918.0, "gain": 2.4, "q": 2.14},
+          {"type": "PK", "freq": 142.0, "gain": 0.7, "q": 1.41},
+          {"type": "HSC", "freq": 10000.0, "gain": -7.0, "q": 0.7},
+          {"type": "PK", "freq": 48.0, "gain": -0.4, "q": 1.62},
+          {"type": "PK", "freq": 2445.0, "gain": 0.8, "q": 2.39},
+          {"type": "PK", "freq": 1548.0, "gain": -0.5, "q": 3.19},
+          {"type": "PK", "freq": 5376.0, "gain": 0.8, "q": 6.0},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 3.2, "q": 0.7},
+          {"type": "PK", "freq": 436.0, "gain": -2.6, "q": 0.9},
+          {"type": "PK", "freq": 4595.0, "gain": 2.6, "q": 2.54},
+          {"type": "PK", "freq": 918.0, "gain": 2.4, "q": 2.14},
+          {"type": "PK", "freq": 142.0, "gain": 0.7, "q": 1.41},
+          {"type": "HSC", "freq": 10000.0, "gain": -7.0, "q": 0.7},
+          {"type": "PK", "freq": 48.0, "gain": -0.4, "q": 1.62},
+          {"type": "PK", "freq": 2445.0, "gain": 0.8, "q": 2.39},
+          {"type": "PK", "freq": 1548.0, "gain": -0.5, "q": 3.19},
+          {"type": "PK", "freq": 5376.0, "gain": 0.8, "q": 6.0},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airpods-pro-2",
+    "name": "Apple AirPods Pro 2",
+    "modelUIDs": ["2014 4c", "2024 4c"],
+    "nameContains": ["AirPods Pro"],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 377.0, "gain": -2.5, "q": 0.74},
+          {"type": "PK", "freq": 3442.0, "gain": 3.0, "q": 0.67},
+          {"type": "PK", "freq": 6303.0, "gain": -3.4, "q": 4.47},
+          {"type": "PK", "freq": 1339.0, "gain": 0.5, "q": 2.65},
+          {"type": "HSC", "freq": 10000.0, "gain": 3.1, "q": 0.7},
+          {"type": "PK", "freq": 82.0, "gain": 1.0, "q": 1.92},
+          {"type": "PK", "freq": 170.0, "gain": -0.6, "q": 1.86},
+          {"type": "PK", "freq": 8133.0, "gain": -1.1, "q": 2.86},
+          {"type": "PK", "freq": 311.0, "gain": 0.4, "q": 3.57}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 377.0, "gain": -2.5, "q": 0.74},
+          {"type": "PK", "freq": 3442.0, "gain": 3.0, "q": 0.67},
+          {"type": "PK", "freq": 6303.0, "gain": -3.4, "q": 4.47},
+          {"type": "PK", "freq": 1339.0, "gain": 0.5, "q": 2.65},
+          {"type": "HSC", "freq": 10000.0, "gain": 3.1, "q": 0.7},
+          {"type": "PK", "freq": 82.0, "gain": 1.0, "q": 1.92},
+          {"type": "PK", "freq": 170.0, "gain": -0.6, "q": 1.86},
+          {"type": "PK", "freq": 8133.0, "gain": -1.1, "q": 2.86},
+          {"type": "PK", "freq": 311.0, "gain": 0.4, "q": 3.57},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 377.0, "gain": -2.5, "q": 0.74},
+          {"type": "PK", "freq": 3442.0, "gain": 3.0, "q": 0.67},
+          {"type": "PK", "freq": 6303.0, "gain": -3.4, "q": 4.47},
+          {"type": "PK", "freq": 1339.0, "gain": 0.5, "q": 2.65},
+          {"type": "HSC", "freq": 10000.0, "gain": 3.1, "q": 0.7},
+          {"type": "PK", "freq": 82.0, "gain": 1.0, "q": 1.92},
+          {"type": "PK", "freq": 170.0, "gain": -0.6, "q": 1.86},
+          {"type": "PK", "freq": 8133.0, "gain": -1.1, "q": 2.86},
+          {"type": "PK", "freq": 311.0, "gain": 0.4, "q": 3.57},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 377.0, "gain": -2.5, "q": 0.74},
+          {"type": "PK", "freq": 3442.0, "gain": 3.0, "q": 0.67},
+          {"type": "PK", "freq": 6303.0, "gain": -3.4, "q": 4.47},
+          {"type": "PK", "freq": 1339.0, "gain": 0.5, "q": 2.65},
+          {"type": "HSC", "freq": 10000.0, "gain": 3.1, "q": 0.7},
+          {"type": "PK", "freq": 82.0, "gain": 1.0, "q": 1.92},
+          {"type": "PK", "freq": 170.0, "gain": -0.6, "q": 1.86},
+          {"type": "PK", "freq": 8133.0, "gain": -1.1, "q": 2.86},
+          {"type": "PK", "freq": 311.0, "gain": 0.4, "q": 3.57},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airpods-4-anc",
+    "name": "Apple AirPods 4 (ANC)",
+    "modelUIDs": ["201b 4c"],
+    "nameContains": [],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 12.7, "q": 0.7},
+          {"type": "PK", "freq": 49.0, "gain": -13.2, "q": 0.44},
+          {"type": "PK", "freq": 3573.0, "gain": 6.0, "q": 1.4},
+          {"type": "PK", "freq": 1318.0, "gain": -2.8, "q": 1.16},
+          {"type": "PK", "freq": 5138.0, "gain": 3.2, "q": 2.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.0, "q": 0.7},
+          {"type": "PK", "freq": 166.0, "gain": 1.2, "q": 3.49},
+          {"type": "PK", "freq": 100.0, "gain": -0.7, "q": 2.5},
+          {"type": "PK", "freq": 438.0, "gain": -0.8, "q": 2.38},
+          {"type": "PK", "freq": 654.0, "gain": 0.6, "q": 2.93}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 12.7, "q": 0.7},
+          {"type": "PK", "freq": 49.0, "gain": -13.2, "q": 0.44},
+          {"type": "PK", "freq": 3573.0, "gain": 6.0, "q": 1.4},
+          {"type": "PK", "freq": 1318.0, "gain": -2.8, "q": 1.16},
+          {"type": "PK", "freq": 5138.0, "gain": 3.2, "q": 2.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.0, "q": 0.7},
+          {"type": "PK", "freq": 166.0, "gain": 1.2, "q": 3.49},
+          {"type": "PK", "freq": 100.0, "gain": -0.7, "q": 2.5},
+          {"type": "PK", "freq": 438.0, "gain": -0.8, "q": 2.38},
+          {"type": "PK", "freq": 654.0, "gain": 0.6, "q": 2.93},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 12.7, "q": 0.7},
+          {"type": "PK", "freq": 49.0, "gain": -13.2, "q": 0.44},
+          {"type": "PK", "freq": 3573.0, "gain": 6.0, "q": 1.4},
+          {"type": "PK", "freq": 1318.0, "gain": -2.8, "q": 1.16},
+          {"type": "PK", "freq": 5138.0, "gain": 3.2, "q": 2.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.0, "q": 0.7},
+          {"type": "PK", "freq": 166.0, "gain": 1.2, "q": 3.49},
+          {"type": "PK", "freq": 100.0, "gain": -0.7, "q": 2.5},
+          {"type": "PK", "freq": 438.0, "gain": -0.8, "q": 2.38},
+          {"type": "PK", "freq": 654.0, "gain": 0.6, "q": 2.93},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": 12.7, "q": 0.7},
+          {"type": "PK", "freq": 49.0, "gain": -13.2, "q": 0.44},
+          {"type": "PK", "freq": 3573.0, "gain": 6.0, "q": 1.4},
+          {"type": "PK", "freq": 1318.0, "gain": -2.8, "q": 1.16},
+          {"type": "PK", "freq": 5138.0, "gain": 3.2, "q": 2.82},
+          {"type": "HSC", "freq": 10000.0, "gain": -2.0, "q": 0.7},
+          {"type": "PK", "freq": 166.0, "gain": 1.2, "q": 3.49},
+          {"type": "PK", "freq": 100.0, "gain": -0.7, "q": 2.5},
+          {"type": "PK", "freq": 438.0, "gain": -0.8, "q": 2.38},
+          {"type": "PK", "freq": 654.0, "gain": 0.6, "q": 2.93},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airpods-max",
+    "name": "Apple AirPods Max",
+    "modelUIDs": ["200a 4c"],
+    "nameContains": ["AirPods Max"],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.1, "q": 0.7},
+          {"type": "PK", "freq": 5092.0, "gain": 5.9, "q": 1.63},
+          {"type": "PK", "freq": 414.0, "gain": -1.7, "q": 0.23},
+          {"type": "PK", "freq": 9875.0, "gain": -3.4, "q": 2.73},
+          {"type": "PK", "freq": 1895.0, "gain": 2.9, "q": 2.72},
+          {"type": "HSC", "freq": 10000.0, "gain": -0.0, "q": 0.7},
+          {"type": "PK", "freq": 207.0, "gain": -1.3, "q": 1.3},
+          {"type": "PK", "freq": 365.0, "gain": 1.2, "q": 2.6},
+          {"type": "PK", "freq": 91.0, "gain": 1.0, "q": 1.98},
+          {"type": "PK", "freq": 621.0, "gain": 0.7, "q": 2.98}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.1, "q": 0.7},
+          {"type": "PK", "freq": 5092.0, "gain": 5.9, "q": 1.63},
+          {"type": "PK", "freq": 414.0, "gain": -1.7, "q": 0.23},
+          {"type": "PK", "freq": 9875.0, "gain": -3.4, "q": 2.73},
+          {"type": "PK", "freq": 1895.0, "gain": 2.9, "q": 2.72},
+          {"type": "HSC", "freq": 10000.0, "gain": -0.0, "q": 0.7},
+          {"type": "PK", "freq": 207.0, "gain": -1.3, "q": 1.3},
+          {"type": "PK", "freq": 365.0, "gain": 1.2, "q": 2.6},
+          {"type": "PK", "freq": 91.0, "gain": 1.0, "q": 1.98},
+          {"type": "PK", "freq": 621.0, "gain": 0.7, "q": 2.98},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.1, "q": 0.7},
+          {"type": "PK", "freq": 5092.0, "gain": 5.9, "q": 1.63},
+          {"type": "PK", "freq": 414.0, "gain": -1.7, "q": 0.23},
+          {"type": "PK", "freq": 9875.0, "gain": -3.4, "q": 2.73},
+          {"type": "PK", "freq": 1895.0, "gain": 2.9, "q": 2.72},
+          {"type": "HSC", "freq": 10000.0, "gain": -0.0, "q": 0.7},
+          {"type": "PK", "freq": 207.0, "gain": -1.3, "q": 1.3},
+          {"type": "PK", "freq": 365.0, "gain": 1.2, "q": 2.6},
+          {"type": "PK", "freq": 91.0, "gain": 1.0, "q": 1.98},
+          {"type": "PK", "freq": 621.0, "gain": 0.7, "q": 2.98},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -2.1, "q": 0.7},
+          {"type": "PK", "freq": 5092.0, "gain": 5.9, "q": 1.63},
+          {"type": "PK", "freq": 414.0, "gain": -1.7, "q": 0.23},
+          {"type": "PK", "freq": 9875.0, "gain": -3.4, "q": 2.73},
+          {"type": "PK", "freq": 1895.0, "gain": 2.9, "q": 2.72},
+          {"type": "HSC", "freq": 10000.0, "gain": -0.0, "q": 0.7},
+          {"type": "PK", "freq": 207.0, "gain": -1.3, "q": 1.3},
+          {"type": "PK", "freq": 365.0, "gain": 1.2, "q": 2.6},
+          {"type": "PK", "freq": 91.0, "gain": 1.0, "q": 1.98},
+          {"type": "PK", "freq": 621.0, "gain": 0.7, "q": 2.98},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bose-qc-ultra",
+    "name": "Bose QuietComfort Ultra",
+    "modelUIDs": [],
+    "nameContains": ["QC Ultra Headphones", "QuietComfort Ultra Headphones"],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -9.4, "q": 0.7},
+          {"type": "PK", "freq": 415.0, "gain": 3.1, "q": 0.67},
+          {"type": "PK", "freq": 163.0, "gain": -3.6, "q": 0.72},
+          {"type": "PK", "freq": 32.0, "gain": -3.4, "q": 2.17},
+          {"type": "PK", "freq": 9184.0, "gain": 2.7, "q": 4.3},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 6284.0, "gain": -5.2, "q": 5.35},
+          {"type": "PK", "freq": 1240.0, "gain": -2.9, "q": 3.26},
+          {"type": "PK", "freq": 2923.0, "gain": 1.7, "q": 1.01},
+          {"type": "PK", "freq": 821.0, "gain": 1.2, "q": 2.91}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -9.4, "q": 0.7},
+          {"type": "PK", "freq": 415.0, "gain": 3.1, "q": 0.67},
+          {"type": "PK", "freq": 163.0, "gain": -3.6, "q": 0.72},
+          {"type": "PK", "freq": 32.0, "gain": -3.4, "q": 2.17},
+          {"type": "PK", "freq": 9184.0, "gain": 2.7, "q": 4.3},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 6284.0, "gain": -5.2, "q": 5.35},
+          {"type": "PK", "freq": 1240.0, "gain": -2.9, "q": 3.26},
+          {"type": "PK", "freq": 2923.0, "gain": 1.7, "q": 1.01},
+          {"type": "PK", "freq": 821.0, "gain": 1.2, "q": 2.91},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -9.4, "q": 0.7},
+          {"type": "PK", "freq": 415.0, "gain": 3.1, "q": 0.67},
+          {"type": "PK", "freq": 163.0, "gain": -3.6, "q": 0.72},
+          {"type": "PK", "freq": 32.0, "gain": -3.4, "q": 2.17},
+          {"type": "PK", "freq": 9184.0, "gain": 2.7, "q": 4.3},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 6284.0, "gain": -5.2, "q": 5.35},
+          {"type": "PK", "freq": 1240.0, "gain": -2.9, "q": 3.26},
+          {"type": "PK", "freq": 2923.0, "gain": 1.7, "q": 1.01},
+          {"type": "PK", "freq": 821.0, "gain": 1.2, "q": 2.91},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Kuulokenurkka",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -9.4, "q": 0.7},
+          {"type": "PK", "freq": 415.0, "gain": 3.1, "q": 0.67},
+          {"type": "PK", "freq": 163.0, "gain": -3.6, "q": 0.72},
+          {"type": "PK", "freq": 32.0, "gain": -3.4, "q": 2.17},
+          {"type": "PK", "freq": 9184.0, "gain": 2.7, "q": 4.3},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.5, "q": 0.7},
+          {"type": "PK", "freq": 6284.0, "gain": -5.2, "q": 5.35},
+          {"type": "PK", "freq": 1240.0, "gain": -2.9, "q": 3.26},
+          {"type": "PK", "freq": 2923.0, "gain": 1.7, "q": 1.01},
+          {"type": "PK", "freq": 821.0, "gain": 1.2, "q": 2.91},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "buds2-pro",
+    "name": "Samsung Galaxy Buds2 Pro",
+    "modelUIDs": [],
+    "nameContains": ["Buds2 Pro"],
+    "presets": [
+      {
+        "name": "Corregit",
+        "detail": "Corregit segons les mesures d'aquest model.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.7, "q": 0.7},
+          {"type": "PK", "freq": 904.0, "gain": 3.5, "q": 0.52},
+          {"type": "PK", "freq": 298.0, "gain": -2.7, "q": 1.0},
+          {"type": "PK", "freq": 2927.0, "gain": -4.1, "q": 2.46},
+          {"type": "PK", "freq": 5229.0, "gain": -3.3, "q": 2.61},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.1, "q": 0.7},
+          {"type": "PK", "freq": 67.0, "gain": 1.0, "q": 1.39},
+          {"type": "PK", "freq": 32.0, "gain": -1.1, "q": 2.08},
+          {"type": "PK", "freq": 164.0, "gain": -0.4, "q": 1.81},
+          {"type": "PK", "freq": 7474.0, "gain": 0.8, "q": 6.0}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "La correcció, amb més cop als greus.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.7, "q": 0.7},
+          {"type": "PK", "freq": 904.0, "gain": 3.5, "q": 0.52},
+          {"type": "PK", "freq": 298.0, "gain": -2.7, "q": 1.0},
+          {"type": "PK", "freq": 2927.0, "gain": -4.1, "q": 2.46},
+          {"type": "PK", "freq": 5229.0, "gain": -3.3, "q": 2.61},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.1, "q": 0.7},
+          {"type": "PK", "freq": 67.0, "gain": 1.0, "q": 1.39},
+          {"type": "PK", "freq": 32.0, "gain": -1.1, "q": 2.08},
+          {"type": "PK", "freq": 164.0, "gain": -0.4, "q": 1.81},
+          {"type": "PK", "freq": 7474.0, "gain": 0.8, "q": 6.0},
+          {"type": "LSC", "freq": 105.0, "gain": 4.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Brillant",
+        "detail": "La correcció, amb més aguts i detall.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.7, "q": 0.7},
+          {"type": "PK", "freq": 904.0, "gain": 3.5, "q": 0.52},
+          {"type": "PK", "freq": 298.0, "gain": -2.7, "q": 1.0},
+          {"type": "PK", "freq": 2927.0, "gain": -4.1, "q": 2.46},
+          {"type": "PK", "freq": 5229.0, "gain": -3.3, "q": 2.61},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.1, "q": 0.7},
+          {"type": "PK", "freq": 67.0, "gain": 1.0, "q": 1.39},
+          {"type": "PK", "freq": 32.0, "gain": -1.1, "q": 2.08},
+          {"type": "PK", "freq": 164.0, "gain": -0.4, "q": 1.81},
+          {"type": "PK", "freq": 7474.0, "gain": 0.8, "q": 6.0},
+          {"type": "HSC", "freq": 8000.0, "gain": 3.0, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "La correcció, amb les veus més endavant.",
+        "source": "AutoEq / Rtings",
+        "bands": [
+          {"type": "LSC", "freq": 105.0, "gain": -4.7, "q": 0.7},
+          {"type": "PK", "freq": 904.0, "gain": 3.5, "q": 0.52},
+          {"type": "PK", "freq": 298.0, "gain": -2.7, "q": 1.0},
+          {"type": "PK", "freq": 2927.0, "gain": -4.1, "q": 2.46},
+          {"type": "PK", "freq": 5229.0, "gain": -3.3, "q": 2.61},
+          {"type": "HSC", "freq": 10000.0, "gain": -1.1, "q": 0.7},
+          {"type": "PK", "freq": 67.0, "gain": 1.0, "q": 1.39},
+          {"type": "PK", "freq": 32.0, "gain": -1.1, "q": 2.08},
+          {"type": "PK", "freq": 164.0, "gain": -0.4, "q": 1.81},
+          {"type": "PK", "freq": 7474.0, "gain": 0.8, "q": 6.0},
+          {"type": "PK", "freq": 2500.0, "gain": 3.5, "q": 0.9}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "macbook-speakers",
+    "name": "Altaveus del MacBook",
+    "kind": "speaker",
+    "modelUIDs": [],
+    "nameContains": ["MacBook"],
+    "presets": [
+      {
+        "name": "Més plens",
+        "detail": "Més cos als greus que poden fer, sense forçar els que no poden.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 70, "gain": -6, "q": 0.7},
+          {"type": "PK", "freq": 200, "gain": 3, "q": 1.0},
+          {"type": "HSC", "freq": 10000, "gain": 1.5, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "Per a vídeos, classes i trucades.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 200, "gain": -3, "q": 0.7},
+          {"type": "PK", "freq": 2500, "gain": 3, "q": 1.0},
+          {"type": "PK", "freq": 5000, "gain": 1.5, "q": 1.5}
+        ]
+      },
+      {
+        "name": "Música",
+        "detail": "Una mica més de greus i de brillantor.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 70, "gain": -4, "q": 0.7},
+          {"type": "PK", "freq": 150, "gain": 2.5, "q": 0.9},
+          {"type": "PK", "freq": 3000, "gain": 1, "q": 1.2},
+          {"type": "HSC", "freq": 9000, "gain": 2.5, "q": 0.7}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wonderboom",
+    "name": "Ultimate Ears WONDERBOOM",
+    "kind": "speaker",
+    "modelUIDs": ["123 94"],
+    "nameContains": ["WONDERBOOM"],
+    "presets": [
+      {
+        "name": "Equilibrat",
+        "detail": "Greus menys retumbants i aguts més presents.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "PK", "freq": 120, "gain": -2.5, "q": 1.0},
+          {"type": "PK", "freq": 350, "gain": -1.5, "q": 1.2},
+          {"type": "PK", "freq": 3000, "gain": 2, "q": 1.0},
+          {"type": "HSC", "freq": 8000, "gain": 3, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Exterior",
+        "detail": "Menys greus i més veu: s'escolta més lluny, a l'aire lliure.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 150, "gain": -4, "q": 0.7},
+          {"type": "PK", "freq": 2000, "gain": 3, "q": 0.9},
+          {"type": "HSC", "freq": 7000, "gain": 2, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "Per a podcasts i vídeos.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 200, "gain": -4, "q": 0.7},
+          {"type": "PK", "freq": 2500, "gain": 4, "q": 1.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "generic-speaker",
+    "name": "Altaveu genèric",
+    "kind": "speaker",
+    "modelUIDs": [],
+    "nameContains": [],
+    "presets": [
+      {
+        "name": "Equilibrat",
+        "detail": "Un retoc suau que va bé a la majoria d'altaveus.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "PK", "freq": 250, "gain": -1.5, "q": 1.0},
+          {"type": "PK", "freq": 3000, "gain": 1.5, "q": 1.0},
+          {"type": "HSC", "freq": 10000, "gain": 2, "q": 0.7}
+        ]
+      },
+      {
+        "name": "Més greus",
+        "detail": "Més cop als greus.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 100, "gain": 4, "q": 0.7},
+          {"type": "PK", "freq": 300, "gain": -1, "q": 1.0}
+        ]
+      },
+      {
+        "name": "Veu clara",
+        "detail": "Per a vídeos, classes i trucades.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 200, "gain": -3, "q": 0.7},
+          {"type": "PK", "freq": 2500, "gain": 3, "q": 1.0}
+        ]
+      },
+      {
+        "name": "Festa",
+        "detail": "Greus i aguts amunt.",
+        "source": "Routa (sense mesures)",
+        "bands": [
+          {"type": "LSC", "freq": 90, "gain": 4, "q": 0.7},
+          {"type": "PK", "freq": 500, "gain": -2, "q": 0.8},
+          {"type": "HSC", "freq": 9000, "gain": 3, "q": 0.7}
+        ]
+      }
+    ]
+  }
+]

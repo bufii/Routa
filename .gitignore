@@ -1,0 +1,7 @@
+*.app/
+.DS_Store
+dist/
+windows/bin/
+windows/obj/
+# Windows version: kept locally, not published yet.
+windows/

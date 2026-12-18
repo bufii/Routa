@@ -1,0 +1,55 @@
+// Genera les captures de docs/ sense tocar el so. L'executa tools/screenshots.sh
+import SwiftUI
+
+NSApplication.shared.setActivationPolicy(.accessory)
+func shot(_ file: String, device: String, model: String?, mode: Mode, tab: Tab, open: Set<String>, dark: Bool, same: Bool = true) {
+    let output = OutputDevice(id: 0, uid: "captura", name: device, modelUID: "", sampleRate: 48000)
+    let m = Model(preview: (output, model.flatMap(HeadphoneModel.find), [
+        AudioApp(id: "a", name: "Música", path: "/System/Applications/Music.app", processes: [], playing: true),
+        AudioApp(id: "b", name: "FaceTime", path: "/System/Applications/FaceTime.app", processes: [], playing: false),
+        AudioApp(id: "c", name: "Safari", path: "/Applications/Safari.app", processes: [], playing: true),
+    ], [OutputDevice(id: 0, uid: "altres", name: "WH-CH520", modelUID: "ead 54c", sampleRate: 48000),
+        OutputDevice(id: 0, uid: "mac", name: "Altaveus del MacBook Pro", modelUID: "", sampleRate: 48000)]))
+    m.tab = tab
+    m.expanded = open
+    m.panelHeight = 1100
+    m.sameEverywhere = same
+    m.leveling = true
+    m.tapsOn = tab == .advanced
+    if tab == .advanced {
+        var o = Headphones.Options()
+        (o.left, o.right, o.cycle, o.pauseWhenRemoved, o.powerOffWhenRemoved, o.speakToChat) = (.noise, .playback, .cancellingAmbient, false, true, false)
+        (o.battery, o.caseBattery) = ((80, 75), 60)
+        m.pretendLinked(o)
+        (m.autoStyles, m.networkModes, m.hotKeysOn) = (true, true, true)
+        m.networkRules = [NetworkRule(id: "casa", name: "Casa", mode: "music"), NetworkRule(id: "uni", name: "Biblioteca", mode: "silence")]
+    }
+    m.setRoute(Route(active: true, all: false, exceptions: ["a"]), m.outputs[1])
+    m.setSound(AppSound(volume: 0.6), of: m.apps[0])
+    m.setSound(AppSound(volume: 1.3, style: 1), of: m.apps[1])
+    m.enabled = true
+    m.boosting = false
+    m.advancedEQ = file == "panel-altres.png"
+    m.eqLine = file == "panel-altres.png"
+    if file == "panel-altres.png" { m.fine = [4, 3, 1.5, 0, -1, 0, 1.5, 2.5, 1, -1] }
+    if file == "panel-so.png" { ["Estudiar", "Tren", "Nit"].forEach(m.saveProfile) }
+    m.select(mode)
+    let view = NSHostingView(rootView: Panel(model: m).background(Color(nsColor: .windowBackgroundColor)))
+    let window = NSWindow(contentRect: NSRect(origin: NSPoint(x: -5000, y: -5000), size: view.fittingSize),
+                          styleMask: [.borderless], backing: .buffered, defer: false)
+    window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+    window.contentView = view
+    window.orderFrontRegardless()
+    RunLoop.main.run(until: Date() + 0.6)
+    let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds)!
+    view.cacheDisplay(in: view.bounds, to: rep)
+    try! rep.representation(using: .png, properties: [:])!
+        .write(to: URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent(file))
+}
+shot("panel-fosc.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .silence, tab: .sound, open: ["noise", "eq"], dark: true)
+shot("panel-so.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancelling, tab: .sound, open: ["eq", "better"], dark: true)
+shot("panel-apps.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancelling, tab: .mix, open: ["apps", "outputs", "app.a"], dark: true)
+shot("panel-sortides.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancelling, tab: .mix, open: ["outputs", "out.altres"], dark: true, same: false)
+shot("panel-avancat.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancelling, tab: .advanced, open: [], dark: true)
+shot("panel-altres.png", device: "Els meus auriculars", model: "other", mode: .off, tab: .sound, open: ["noise", "eq"], dark: false)
+shot("panel-altaveus.png", device: "MacBook Pro Speakers", model: "macbook-speakers", mode: .off, tab: .sound, open: ["eq"], dark: true)
