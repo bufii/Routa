@@ -12,7 +12,7 @@
   "message": "Son par onglet"
  },
  "footer": {
-  "message": "Pour en ajouter un autre, allez sur cet onglet et rouvrez ce menu."
+  "message": "Chrome ne permet de régler un onglet qu'après y avoir ouvert ce menu : pour les autres, utilisez « Y aller »."
  },
  "style": {
   "message": "Style"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Doux"
+ },
+ "otherTabs": {
+  "message": "Autres onglets"
+ },
+ "playing": {
+  "message": "Lecture"
+ },
+ "goToTab": {
+  "message": "Y aller"
+ },
+ "goToTabHint": {
+  "message": "Ouvrez cet onglet, puis rouvrez ce menu pour le régler"
  }
 }

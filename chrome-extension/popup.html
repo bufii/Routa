@@ -11,22 +11,43 @@
   </div>
 </header>
 <main id="tabs"></main>
-<footer data-msg="footer"></footer>
-<template id="row">
-  <section>
+<h2 id="others-title" data-msg="otherTabs" hidden></h2>
+<div id="others" class="list"></div>
+
+<!-- Una pestanya que es pot ajustar -->
+<template id="card">
+  <section class="card">
     <div class="top">
-      <img class="icon" alt="">
+      <img class="favicon" alt="">
       <span class="title"></span>
-      <select data-msg-label="style"></select>
+      <span class="badge playing" data-msg="playing" hidden></span>
+      <button class="mute icon-button" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
     </div>
-    <div class="bottom">
-      <button class="mute" type="button"></button>
+    <div class="volume">
       <input type="range" min="0" max="3" step="0.05">
       <output></output>
     </div>
-    <button class="reset" type="button" data-msg="reset"></button>
+    <div class="styles" role="radiogroup"></div>
+    <div class="bottom">
+      <span class="hint" hidden></span>
+      <button class="reset link" type="button" data-msg="reset" hidden></button>
+    </div>
   </section>
 </template>
+
+<!-- Una pestanya on encara no s'ha obert l'extensió -->
+<template id="row">
+  <div class="row">
+    <img class="favicon" alt="">
+    <span class="title"></span>
+    <span class="badge playing" data-msg="playing" hidden></span>
+    <button class="go pill" type="button" data-msg="goToTab"></button>
+  </div>
+</template>
+
+<footer data-msg="footer"></footer>
 <script src="chain.js"></script>
 <script src="popup.js"></script>
 </html>

@@ -12,7 +12,7 @@
   "message": "Son por lapela"
  },
  "footer": {
-  "message": "Para engadir outra, vai a esa lapela e volve abrir este menú."
+  "message": "Chrome só deixa axustar unha lapela despois de abrir nela este menú: para as outras, usa «Ir»."
  },
  "style": {
   "message": "Estilo"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Suave"
+ },
+ "otherTabs": {
+  "message": "Outras lapelas"
+ },
+ "playing": {
+  "message": "Soa"
+ },
+ "goToTab": {
+  "message": "Ir"
+ },
+ "goToTabHint": {
+  "message": "Abre esta lapela e volve abrir este menú para axustala"
  }
 }

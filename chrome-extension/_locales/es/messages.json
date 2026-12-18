@@ -12,7 +12,7 @@
   "message": "Sonido por pestaña"
  },
  "footer": {
-  "message": "Para añadir otra, ve a esa pestaña y vuelve a abrir este menú."
+  "message": "Chrome solo deja ajustar una pestaña después de abrir este menú en ella: para las demás, usa «Ir»."
  },
  "style": {
   "message": "Estilo"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Suave"
+ },
+ "otherTabs": {
+  "message": "Otras pestañas"
+ },
+ "playing": {
+  "message": "Suena"
+ },
+ "goToTab": {
+  "message": "Ir"
+ },
+ "goToTabHint": {
+  "message": "Abre esta pestaña y vuelve a abrir este menú para ajustarla"
  }
 }

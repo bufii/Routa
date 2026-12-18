@@ -12,7 +12,7 @@
   "message": "Ton pro Tab"
  },
  "footer": {
-  "message": "Um einen weiteren hinzuzufügen, wechsle zu diesem Tab und öffne das Menü erneut."
+  "message": "Chrome lässt einen Tab erst anpassen, nachdem du dort dieses Menü geöffnet hast: Für die anderen nutze „Öffnen“."
  },
  "style": {
   "message": "Stil"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Sanft"
+ },
+ "otherTabs": {
+  "message": "Andere Tabs"
+ },
+ "playing": {
+  "message": "Spielt"
+ },
+ "goToTab": {
+  "message": "Öffnen"
+ },
+ "goToTabHint": {
+  "message": "Öffne diesen Tab und dann erneut dieses Menü, um ihn anzupassen"
  }
 }

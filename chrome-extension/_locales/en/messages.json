@@ -12,7 +12,7 @@
   "message": "Sound per tab"
  },
  "footer": {
-  "message": "To add another one, go to that tab and open this menu again."
+  "message": "Chrome only lets you adjust a tab after you open this menu on it: use “Go to tab” for the others."
  },
  "style": {
   "message": "Style"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Soft"
+ },
+ "otherTabs": {
+  "message": "Other tabs"
+ },
+ "playing": {
+  "message": "Playing"
+ },
+ "goToTab": {
+  "message": "Go to tab"
+ },
+ "goToTabHint": {
+  "message": "Open this tab, then open this menu again to adjust it"
  }
 }

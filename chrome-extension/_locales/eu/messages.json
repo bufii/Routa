@@ -12,7 +12,7 @@
   "message": "Soinua fitxaka"
  },
  "footer": {
-  "message": "Beste bat gehitzeko, joan fitxa horretara eta ireki berriro menu hau."
+  "message": "Chrome-k fitxa bat doitzen uzten du soilik menu hau bertan ireki ondoren: besteetarako, erabili «Joan»."
  },
  "style": {
   "message": "Estiloa"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Leuna"
+ },
+ "otherTabs": {
+  "message": "Beste fitxak"
+ },
+ "playing": {
+  "message": "Jotzen"
+ },
+ "goToTab": {
+  "message": "Joan"
+ },
+ "goToTabHint": {
+  "message": "Ireki fitxa hau eta ireki berriro menu hau doitzeko"
  }
 }

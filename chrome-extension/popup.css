@@ -1,29 +1,100 @@
+/* Mateix aspecte que el panell de Routa a la barra de menú del Mac. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fff, #1e1e1e);
-  --card: light-dark(#f1f1f1, #2a2a2a);
-  --text: light-dark(#1d1d1f, #e8e8e8);
-  --soft: light-dark(#6a6a6e, #a0a0a5);
-  --accent: light-dark(#0a84ff, #409cff);
+  --bg: light-dark(#ececec, #1e1e1e);
+  --card: light-dark(#ffffff, #2a2a2b);
+  --line: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.07));
+  --control: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.09));
+  --control-hover: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.15));
+  --text: light-dark(#1d1d1f, #f2f2f4);
+  --soft: light-dark(#6e6e73, #98989d);
+  --accent: #0a84ff;
+  --red: #ff453a;
+  --green: #30d158;
 }
 * { box-sizing: border-box; }
-body { width: 340px; margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui; }
-header { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
-header img { width: 40px; height: 40px; }
+body {
+  width: 360px; margin: 0; padding: 14px; background: var(--bg); color: var(--text);
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+header { display: flex; gap: 10px; align-items: center; margin: 2px 2px 12px; }
+header img { width: 36px; height: 36px; }
 h1 { margin: 0; font-size: 15px; font-weight: 600; }
-p { margin: 0; color: var(--soft); }
-main { display: grid; gap: 8px; }
-section { padding: 10px; border-radius: 10px; background: var(--card); }
-section.current { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
-.top, .bottom { display: flex; align-items: center; gap: 8px; }
-.bottom { margin-top: 8px; }
-.icon { width: 18px; height: 18px; border-radius: 4px; }
-.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-select, button { font: inherit; color: inherit; border: 0; border-radius: 6px; padding: 4px 8px; background: light-dark(#dedee2, #3d3d40); }
-input { flex: 1; min-width: 0; accent-color: var(--accent); }
-output { width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
-.mute { width: 70px; }
-.mute[aria-pressed="true"] { background: #c9302c; color: #fff; }
-.reset { margin-top: 8px; padding: 0; background: none; color: var(--accent); font-size: 12px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-footer { margin-top: 12px; color: var(--soft); font-size: 12px; }
+header p { margin: 1px 0 0; color: var(--soft); font-size: 12px; }
+h2 { margin: 14px 4px 6px; font-size: 11px; font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.card {
+  padding: 12px; border-radius: 12px; background: var(--card);
+  box-shadow: 0 0 0 0.5px var(--line), 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.card.current { box-shadow: 0 0 0 1.5px var(--accent); }
+
+.top, .row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.favicon { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+.favicon.empty { visibility: hidden; }
+.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.badge { flex: none; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 99px; }
+.badge.playing { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); }
+
+.icon-button {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--control);
+}
+.icon-button:hover { background: var(--control-hover); }
+.icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button .speaker { fill: currentColor; }
+.mute .cross { display: none; }
+.mute[aria-pressed="true"] { background: var(--red); color: #fff; }
+.mute[aria-pressed="true"] .waves { display: none; }
+.mute[aria-pressed="true"] .cross { display: inline; }
+
+/* Barra de volum fina amb el cercle blanc, com les de macOS. */
+.volume { display: flex; align-items: center; gap: 10px; margin: 12px 2px 4px; }
+input[type="range"] {
+  --fill: 33%;
+  flex: 1; min-width: 0; height: 18px; margin: 0; background: none; -webkit-appearance: none; appearance: none;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--control-hover) var(--fill));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+.muted input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--soft) var(--fill), var(--control-hover) var(--fill));
+}
+output { width: 44px; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* Estils: botons rodons amb icona i el nom a sota, com a l'equalitzador de l'app. */
+.styles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }
+.style { display: grid; justify-items: center; gap: 4px; padding: 2px 0; font-size: 11px; color: var(--text); }
+.style .dot {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--control);
+  transition: background 0.12s;
+}
+.style:hover .dot { background: var(--control-hover); }
+.style svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.style[aria-checked="true"] { font-weight: 600; }
+.style[aria-checked="true"] .dot { background: linear-gradient(var(--accent), #0060df); color: #fff; }
+
+.bottom { display: flex; justify-content: flex-end; }
+.link { margin-top: 6px; padding: 0; color: var(--accent); font-size: 12px; }
+.link:hover { text-decoration: underline; }
+
+/* La resta de pestanyes: una llista compacta en una sola targeta. */
+.list { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 0.5px var(--line), 0 1px 2px rgb(0 0 0 / 0.08); }
+.list:empty { display: none; }
+.row { padding: 8px 10px; }
+.row + .row { border-top: 0.5px solid var(--line); }
+.row .title { font-weight: 400; }
+.pill { flex: none; padding: 3px 10px; border-radius: 99px; background: var(--control); font-size: 12px; }
+.pill:hover { background: var(--control-hover); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+footer { margin: 12px 4px 0; color: var(--soft); font-size: 11.5px; }

@@ -12,7 +12,7 @@
   "message": "Som por separador"
  },
  "footer": {
-  "message": "Para adicionar outro, vai a esse separador e volta a abrir este menu."
+  "message": "O Chrome só deixa ajustar um separador depois de abrir este menu nele: para os outros, usa «Ir»."
  },
  "style": {
   "message": "Estilo"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Suave"
+ },
+ "otherTabs": {
+  "message": "Outros separadores"
+ },
+ "playing": {
+  "message": "A tocar"
+ },
+ "goToTab": {
+  "message": "Ir"
+ },
+ "goToTabHint": {
+  "message": "Abre este separador e volta a abrir este menu para o ajustar"
  }
 }

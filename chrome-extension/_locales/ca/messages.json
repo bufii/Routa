@@ -12,7 +12,7 @@
   "message": "So per pestanyes"
  },
  "footer": {
-  "message": "Per afegir-ne una altra, ves a aquella pestanya i torna a obrir aquest menú."
+  "message": "Chrome només deixa ajustar una pestanya després d'obrir-hi aquest menú: per a les altres, fes servir «Ves-hi»."
  },
  "style": {
   "message": "Estil"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Suau"
+ },
+ "otherTabs": {
+  "message": "Altres pestanyes"
+ },
+ "playing": {
+  "message": "Sona"
+ },
+ "goToTab": {
+  "message": "Ves-hi"
+ },
+ "goToTabHint": {
+  "message": "Obre aquesta pestanya i torna a obrir aquest menú per ajustar-la"
  }
 }

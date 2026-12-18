@@ -12,7 +12,7 @@
   "message": "Audio per scheda"
  },
  "footer": {
-  "message": "Per aggiungerne un'altra, vai a quella scheda e riapri questo menu."
+  "message": "Chrome permette di regolare una scheda solo dopo aver aperto questo menu su di essa: per le altre usa «Vai»."
  },
  "style": {
   "message": "Stile"
@@ -68,5 +68,17 @@
  },
  "styleSoft": {
   "message": "Morbido"
+ },
+ "otherTabs": {
+  "message": "Altre schede"
+ },
+ "playing": {
+  "message": "Suona"
+ },
+ "goToTab": {
+  "message": "Vai"
+ },
+ "goToTabHint": {
+  "message": "Apri questa scheda e riapri questo menu per regolarla"
  }
 }

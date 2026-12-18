@@ -41,7 +41,7 @@ The panel has two tabs, **So** (Sound) and **Apps i sortides** (Apps and outputs
 
 ## Install
 
-**The easy way:** download `Routa 1.3.1.dmg` from this repository's *Releases* page, open it and drag the app to Applications. It includes the Chrome extension and instructions.
+**The easy way:** download `Routa 1.3.2.dmg` from this repository's *Releases* page, open it and drag the app to Applications. It includes the Chrome extension and instructions.
 
 The app is not signed with a paid Apple certificate, so macOS warns the first time. Open System Settings › Privacy & Security and click **Open Anyway**. If macOS says the app is damaged, run this once in Terminal:
 
@@ -95,7 +95,7 @@ macOS doesn't separate the sound of browser tabs, so this needs an extension:
 2. Choose **Load unpacked** and select the `chrome-extension` folder.
 3. Go to the tab you want and click the extension icon.
 
-It follows Chrome's language and needs Chrome 116 or later. While it controls a tab, full-screen video may stay inside the window: that's a Chrome limitation. It sends and stores no data.
+All tabs of the window show up in one list. It follows Chrome's language and needs Chrome 116 or later. It asks to see your open tabs only to list them. While it controls a tab, full-screen video may stay inside the window: that's a Chrome limitation. It sends and stores no data.
 
 ## Supported devices
 
