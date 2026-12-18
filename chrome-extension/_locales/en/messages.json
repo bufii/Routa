@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: sound per tab"
+ },
+ "extDescription": {
+  "message": "Different volume and sound style for each tab."
+ },
+ "actionTitle": {
+  "message": "Sound of this tab"
+ },
+ "heading": {
+  "message": "Sound per tab"
+ },
+ "footer": {
+  "message": "To add another one, go to that tab and open this menu again."
+ },
+ "style": {
+  "message": "Style"
+ },
+ "reset": {
+  "message": "Back to normal sound"
+ },
+ "offscreenReason": {
+  "message": "Change the volume and sound style of the tab."
+ },
+ "cannotControl": {
+  "message": "This tab can't be controlled. Try reloading it."
+ },
+ "noneModified": {
+  "message": "No tab changed"
+ },
+ "oneModified": {
+  "message": "1 tab changed"
+ },
+ "manyModified": {
+  "message": "$COUNT$ tabs changed",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "$COUNT$ volume",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Muted"
+ },
+ "mute": {
+  "message": "Mute"
+ },
+ "thisTab": {
+  "message": "This tab"
+ },
+ "styleNormal": {
+  "message": "Normal"
+ },
+ "styleVoice": {
+  "message": "Clear voice"
+ },
+ "styleBass": {
+  "message": "More bass"
+ },
+ "styleSoft": {
+  "message": "Soft"
+ }
+}

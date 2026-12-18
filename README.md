@@ -1,6 +1,7 @@
 <p align="center"><img src="docs/icona.png" width="128" alt="Routa icon"></p>
 <h1 align="center">Routa</h1>
 <p align="center">Equalizer, noise control, per-app volume and several outputs at once, from the Mac menu bar.</p>
+<p align="center"><a href="https://github.com/bufii/Routa/releases/latest"><b>Download for Mac</b></a> · <a href="https://bufii.github.io/Routa/">Website</a></p>
 
 <p align="center"><img src="docs/panel-fosc.png" width="360" alt="Routa panel with Silence mode on"></p>
 
@@ -40,7 +41,7 @@ The panel has two tabs, **So** (Sound) and **Apps i sortides** (Apps and outputs
 
 ## Install
 
-**The easy way:** download `Routa 1.3.0.dmg` from this repository's *Releases* page, open it and drag the app to Applications. It includes the Chrome extension and instructions.
+**The easy way:** download `Routa 1.3.1.dmg` from this repository's *Releases* page, open it and drag the app to Applications. It includes the Chrome extension and instructions.
 
 The app is not signed with a paid Apple certificate, so macOS warns the first time. Open System Settings › Privacy & Security and click **Open Anyway**. If macOS says the app is damaged, run this once in Terminal:
 
@@ -94,7 +95,7 @@ macOS doesn't separate the sound of browser tabs, so this needs an extension:
 2. Choose **Load unpacked** and select the `chrome-extension` folder.
 3. Go to the tab you want and click the extension icon.
 
-It needs Chrome 116 or later. While it controls a tab, full-screen video may stay inside the window: that's a Chrome limitation. It sends and stores no data.
+It follows Chrome's language and needs Chrome 116 or later. While it controls a tab, full-screen video may stay inside the window: that's a Chrome limitation. It sends and stores no data.
 
 ## Supported devices
 
@@ -168,6 +169,7 @@ Then check and build: `./test.sh && ./build.sh`
 | `DSP.swift` | Equalizer filters |
 | `Theme.swift` | Colors you can change |
 | `Language.swift` | Languages; the texts are in `Resources/translations.json` |
+| `docs/index.html` | The project website (GitHub Pages) |
 | `Booster.swift` | Leveling, natural sound, volume boost and limiter |
 | `Isolation.swift` | Masking sound, quiet-passage lift, hearing test tone and output sync |
 | `Remote.swift` | Tap actions |

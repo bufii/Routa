@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: audio per scheda"
+ },
+ "extDescription": {
+  "message": "Volume e stile audio diversi per ogni scheda."
+ },
+ "actionTitle": {
+  "message": "Audio di questa scheda"
+ },
+ "heading": {
+  "message": "Audio per scheda"
+ },
+ "footer": {
+  "message": "Per aggiungerne un'altra, vai a quella scheda e riapri questo menu."
+ },
+ "style": {
+  "message": "Stile"
+ },
+ "reset": {
+  "message": "Torna all'audio normale"
+ },
+ "offscreenReason": {
+  "message": "Cambiare volume e stile audio della scheda."
+ },
+ "cannotControl": {
+  "message": "Questa scheda non si può controllare. Prova a ricaricarla."
+ },
+ "noneModified": {
+  "message": "Nessuna scheda modificata"
+ },
+ "oneModified": {
+  "message": "1 scheda modificata"
+ },
+ "manyModified": {
+  "message": "$COUNT$ schede modificate",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "Volume di $COUNT$",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Silenziato"
+ },
+ "mute": {
+  "message": "Silenzia"
+ },
+ "thisTab": {
+  "message": "Questa scheda"
+ },
+ "styleNormal": {
+  "message": "Normale"
+ },
+ "styleVoice": {
+  "message": "Voce chiara"
+ },
+ "styleBass": {
+  "message": "Più bassi"
+ },
+ "styleSoft": {
+  "message": "Morbido"
+ }
+}

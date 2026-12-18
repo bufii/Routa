@@ -189,7 +189,7 @@ struct Panel: View {
                             Image(systemName: model.icon(output)).frame(width: 18)
                                 .foregroundStyle(on ? Color.white : .secondary)
                             VStack(alignment: .leading, spacing: 0) {
-                                Text(output.name).font(.callout.weight(on ? .semibold : .regular)).lineLimit(1)
+                                Text(output.name).font(.callout.weight(on ? .semibold : .regular)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
                                 if model.isMain(output) {
                                     Text(tr("Principal")).font(.caption2).foregroundStyle(on ? Color.white.opacity(0.8) : .secondary)
                                 }
@@ -911,9 +911,10 @@ struct Panel: View {
                 Spacer()
             }
             ForEach(Theme.Item.allCases) { item in
-                HStack(spacing: 8) {
-                    Text(item.name).font(.callout).frame(width: 96, alignment: .leading)
-                    HStack(spacing: 4) {
+                // El nom a sobre i els 12 colors a sota, repartits per tota l'amplada de la targeta.
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(item.name).font(.callout)
+                    HStack(spacing: 0) {
                         ForEach(Theme.palette, id: \.name) { swatch in
                             let selected = Theme.name(item) == swatch.name
                             Button { model.setColor(swatch.name, for: item) } label: {
@@ -921,11 +922,12 @@ struct Panel: View {
                                     .frame(width: 15, height: 15)
                                     .overlay(Circle().strokeBorder(Color.primary, lineWidth: selected ? 2 : 0).padding(-3))
                                     .padding(3)
-                                    .contentShape(Circle())
+                                    .frame(maxWidth: .infinity)
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                             .help(loc(swatch.name))
-                            .accessibilityLabel(tr("\(item.name): \(swatch.name)"))
+                            .accessibilityLabel(tr("\(item.name): \(loc(swatch.name))"))
                             .accessibilityAddTraits(selected ? .isSelected : [])
                         }
                     }
@@ -963,9 +965,9 @@ struct Panel: View {
     private func tapSide(_ side: TapControl.Side, music: Bool, shared: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Text(tr("Auricular \(side.name.lowercased())")).font(.callout.weight(.semibold))
+                Text({ let t = tr("Auricular \(side.name.lowercased())"); return t.prefix(1).uppercased() + t.dropFirst() }()).font(.callout.weight(.semibold))
                 if !shared {
-                    Text(music ? tr("música") : "soroll").font(.caption2.weight(.medium))
+                    Text(music ? tr("música") : tr("soroll")).font(.caption2.weight(.medium))
                         .padding(.horizontal, 6).padding(.vertical, 1)
                         .background(Capsule().fill((music ? Color.purple : Color.teal).opacity(0.18)))
                 }
@@ -1042,7 +1044,7 @@ struct Panel: View {
                 setting(tr("Deixa passar les veus quan parles"), tr("Pausa la música i activa el so ambient. «Silenci» i «Música» ho desactiven."),
                         model.options.speakToChat, model.setSpeakToChat)
             }
-            if sonyLinked, model.options.voiceGuidance != nil {
+            if sonyLinked {   // encara que no s'hagi pogut llegir l'estat, perquè es pugui canviar
                 setting(tr("Avisos de veu en canviar de mode"), tr("Diuen «Noise canceling», «Ambient sound»… Si l'apagues, canvien de mode sense parlar."),
                         model.options.voiceGuidance, model.setVoiceGuidance)
             }
@@ -1117,10 +1119,12 @@ private struct PresetButton: View {
                     .background(selected ? AnyShapeStyle(Theme.equalizer.gradient)
                                          : AnyShapeStyle(Color.primary.opacity(hover.active ? 0.16 : 0.08)),
                                 in: Circle())
+                // Si el nom no hi cap, passa a dues línies en lloc de fer-se petit.
                 Text(loc(preset.name))
                     .font(.system(size: 10.5, weight: selected ? .semibold : .regular))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
@@ -1216,7 +1220,7 @@ private struct RowHeader<Leading: View, Trailing: View>: View {
                     leading()
                     VStack(alignment: .leading, spacing: 1) {
                         Text(name).font(.callout.weight(.medium)).lineLimit(1)
-                        if let caption { Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
+                        if let caption { Text(caption).font(.caption).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true) }
                     }
                     Spacer(minLength: 4)
                     Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(.tertiary)

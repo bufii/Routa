@@ -16,7 +16,7 @@ func shot(_ file: String, device: String, model: String?, mode: Mode, tab: Tab, 
         OutputDevice(id: 0, uid: "mac", name: sample("Altaveus del MacBook Pro", "MacBook Pro Speakers"), modelUID: "", sampleRate: 48000)]))
     m.tab = tab
     m.expanded = open
-    m.panelHeight = 1100
+    m.panelHeight = 6000   // sencer: les captures no han de tallar res
     m.sameEverywhere = same
     m.leveling = true
     m.tapsOn = tab == .advanced
@@ -36,6 +36,7 @@ func shot(_ file: String, device: String, model: String?, mode: Mode, tab: Tab, 
     m.advancedEQ = file == "panel-altres.png"
     m.eqLine = file == "panel-altres.png"
     if file == "panel-altres.png" { m.fine = [4, 3, 1.5, 0, -1, 0, 1.5, 2.5, 1, -1] }
+    m.profiles.forEach(m.deleteProfile)   // els perfils es desen: no arrossegar els d'una altra passada
     if file == "panel-so.png" { [sample("Estudiar", "Study"), sample("Tren", "Train"), sample("Nit", "Night")].forEach(m.saveProfile) }
     m.select(mode)
     let view = NSHostingView(rootView: Panel(model: m).background(Color(nsColor: .windowBackgroundColor)))
@@ -45,6 +46,9 @@ func shot(_ file: String, device: String, model: String?, mode: Mode, tab: Tab, 
     window.contentView = view
     window.orderFrontRegardless()
     RunLoop.main.run(until: Date() + 0.6)
+    // El panell mesura el contingut després del primer dibuix: ajusta la finestra a la mida final.
+    window.setContentSize(view.fittingSize)
+    RunLoop.main.run(until: Date() + 0.4)
     let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds)!
     view.cacheDisplay(in: view.bounds, to: rep)
     try! rep.representation(using: .png, properties: [:])!
@@ -55,5 +59,5 @@ shot("panel-so.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancellin
 shot("panel-apps.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancelling, tab: .mix, open: ["apps", "outputs", "app.a"], dark: true)
 shot("panel-sortides.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancelling, tab: .mix, open: ["outputs", "out.altres"], dark: true, same: false)
 shot("panel-avancat.png", device: "WF-1000XM5", model: "wf-1000xm5", mode: .cancelling, tab: .advanced, open: [], dark: true)
-shot("panel-altres.png", device: sample("Els meus auriculars", "My headphones"), model: "other", mode: .off, tab: .sound, open: ["noise", "eq"], dark: false)
-shot("panel-altaveus.png", device: "MacBook Pro Speakers", model: "macbook-speakers", mode: .off, tab: .sound, open: ["eq"], dark: true)
+shot("panel-altres.png", device: sample("Els meus auriculars", "My headphones"), model: "other", mode: .off, tab: .sound, open: ["noise", "eq"], dark: true)
+shot("panel-altaveus.png", device: sample("Altaveus del MacBook Pro", "MacBook Pro Speakers"), model: "macbook-speakers", mode: .off, tab: .sound, open: ["eq"], dark: true)

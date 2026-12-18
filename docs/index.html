@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routa: equalizer and headphone control for the Mac menu bar</title>
+<meta name="description" content="Routa is a free Mac menu bar app that equalizes and controls headphones and speakers: AutoEq corrections, Sony noise control, per-app volume, several outputs at once, profiles and shortcuts.">
+<link rel="icon" href="icona.png">
+<meta property="og:title" content="Routa">
+<meta property="og:description" content="Equalizer, noise control, per-app volume and several outputs at once, from the Mac menu bar.">
+<meta property="og:image" content="https://bufii.github.io/Routa/icona.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fbfbfd, #111113);
+    --card: light-dark(#ffffff, #1c1c1f);
+    --line: light-dark(#e3e3e8, #2c2c30);
+    --text: light-dark(#1d1d1f, #f2f2f4);
+    --soft: light-dark(#5e5e66, #a1a1aa);
+    --accent: #0a84ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { text-align: center; padding: 72px 0 40px; }
+  header img { width: 112px; height: 112px; }
+  h1 { font-size: 52px; line-height: 1.1; margin: 16px 0 12px; letter-spacing: -0.02em; }
+  .lead { font-size: 21px; color: var(--soft); max-width: 640px; margin: 0 auto; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .button { display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { border: 1px solid var(--line); color: var(--text); }
+  .note { margin-top: 12px; font-size: 14px; color: var(--soft); }
+  .shots { display: flex; gap: 20px; justify-content: center; align-items: flex-start; padding: 24px 0 56px;
+           overflow-x: auto; scroll-snap-type: x mandatory; }
+  .shots figure { margin: 0; flex: 0 0 300px; scroll-snap-align: center; }
+  .shots img { width: 300px; border-radius: 16px; border: 1px solid var(--line);
+               box-shadow: 0 18px 40px rgb(0 0 0 / 0.18); }
+  .shots figcaption { text-align: center; color: var(--soft); font-size: 14px; margin-top: 10px; }
+  h2 { font-size: 32px; letter-spacing: -0.01em; margin: 0 0 20px; }
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--soft); font-size: 15px; }
+  ol { padding-left: 22px; }
+  ol li { margin: 6px 0; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card);
+         border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+  footer { padding: 32px 0 56px; color: var(--soft); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
+  @media (max-width: 600px) { h1 { font-size: 40px; } .lead { font-size: 18px; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img src="icona.png" alt="">
+  <h1>Routa</h1>
+  <p class="lead">Equalizer, noise control, per-app volume and several outputs at once, from the Mac menu bar.</p>
+  <div class="actions">
+    <a class="button primary" href="https://github.com/bufii/Routa/releases/latest">Download for Mac</a>
+    <a class="button secondary" href="https://github.com/bufii/Routa">Source code on GitHub</a>
+  </div>
+  <p class="note">Free and open source · macOS 14.4 or later · Apple Silicon and Intel</p>
+</header>
+
+<div class="shots wrap" aria-label="Screenshots">
+  <figure><img src="panel-fosc.png" alt="Noise modes and equalizer for the Sony WF-1000XM5"><figcaption>Noise modes and equalizer</figcaption></figure>
+  <figure><img src="panel-sortides.png" alt="Choosing which apps play on each output"><figcaption>Several outputs at once</figcaption></figure>
+  <figure><img src="panel-altaveus.png" alt="Equalizer styles for the MacBook speakers"><figcaption>Speakers too</figcaption></figure>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>Why it exists</h2>
+    <p>Routa started because Sony has no app for the Mac: to change noise cancelling or the equalizer on a pair of WF-1000XM5, you had to pick up your phone. It grew into a small tool that tunes any headphones or speakers connected to the Mac. It installs no drivers and records or sends nothing.</p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Correction for your model</h3><p>Equalizer based on measurements of each model from AutoEq, plus styles like more bass or clear voice, and 5 or 10 bands to fine-tune.</p></div>
+      <div class="card"><h3>Noise control from the Mac</h3><p>Cancelling, ambient and off on Sony headphones, plus Silence and Music modes that work with any pair.</p></div>
+      <div class="card"><h3>Sound per app</h3><p>Volume and style for each app, and a Chrome extension for each tab.</p></div>
+      <div class="card"><h3>Several outputs at once</h3><p>Play on two pairs of headphones and a speaker together, kept in sync, choosing which apps go where.</p></div>
+      <div class="card"><h3>Taps, profiles and shortcuts</h3><p>Choose what 1, 2 or 3 taps do on each side, save setups as profiles and use keyboard shortcuts.</p></div>
+      <div class="card"><h3>Battery and automation</h3><p>Battery of each earbud and the case, low battery alerts, and styles or modes that change by app or by Wi-Fi network.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <ol>
+      <li>Download <a href="https://github.com/bufii/Routa/releases/latest">the latest .dmg</a>, open it and drag Routa to Applications.</li>
+      <li>The app isn't signed with a paid Apple certificate, so the first time go to System Settings › Privacy &amp; Security and click <strong>Open Anyway</strong>.</li>
+      <li>If macOS says the app is damaged, run <code>xattr -dr com.apple.quarantine "/Applications/Routa.app"</code> once in Terminal.</li>
+    </ol>
+    <p>Available in English, Catalan, Spanish, Basque, Galician, French, German, Italian and Portuguese.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  Routa is free software under the MIT license. Equalizer data from <a href="https://github.com/jaakkopasanen/AutoEq">AutoEq</a>.
+  Not affiliated with Sony or Apple.
+</footer>
+</body>
+</html>

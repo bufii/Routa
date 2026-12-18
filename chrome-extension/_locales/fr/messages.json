@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa : son par onglet"
+ },
+ "extDescription": {
+  "message": "Volume et style de son différents pour chaque onglet."
+ },
+ "actionTitle": {
+  "message": "Son de cet onglet"
+ },
+ "heading": {
+  "message": "Son par onglet"
+ },
+ "footer": {
+  "message": "Pour en ajouter un autre, allez sur cet onglet et rouvrez ce menu."
+ },
+ "style": {
+  "message": "Style"
+ },
+ "reset": {
+  "message": "Revenir au son normal"
+ },
+ "offscreenReason": {
+  "message": "Changer le volume et le style de son de l'onglet."
+ },
+ "cannotControl": {
+  "message": "Impossible de contrôler cet onglet. Essayez de le recharger."
+ },
+ "noneModified": {
+  "message": "Aucun onglet modifié"
+ },
+ "oneModified": {
+  "message": "1 onglet modifié"
+ },
+ "manyModified": {
+  "message": "$COUNT$ onglets modifiés",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "Volume de $COUNT$",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Coupé"
+ },
+ "mute": {
+  "message": "Couper"
+ },
+ "thisTab": {
+  "message": "Cet onglet"
+ },
+ "styleNormal": {
+  "message": "Normal"
+ },
+ "styleVoice": {
+  "message": "Voix claire"
+ },
+ "styleBass": {
+  "message": "Plus de basses"
+ },
+ "styleSoft": {
+  "message": "Doux"
+ }
+}

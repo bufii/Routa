@@ -94,8 +94,10 @@ final class Headphones: NSObject, IOBluetoothRFCOMMChannelDelegate {
         mutating func read(_ p: [UInt8], command2: Bool = false) -> Bool {
             guard p.count >= 3 else { return false }
             if command2 {
-                guard p.count == 4, p[0] == 0x47 || p[0] == 0x49, p[1] == 0x01 else { return false }
-                voiceGuidance = v1 ? p[3] == 0x01 : p[2] == 0x00
+                // v1: 47 01 01 <estat>; v2: 47 01 <estat> (alguns models hi afegeixen més bytes).
+                guard p[0] == 0x47 || p[0] == 0x49, p[1] == 0x01 else { return false }
+                if v1 { guard p.count >= 4 else { return false }; voiceGuidance = p[3] == 0x01 }
+                else { voiceGuidance = p[2] == 0x00 }
                 return true
             }
             switch (p[0], p[1]) {

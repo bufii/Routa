@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: sonido por pestaña"
+ },
+ "extDescription": {
+  "message": "Volumen y estilo de sonido distintos para cada pestaña."
+ },
+ "actionTitle": {
+  "message": "Sonido de esta pestaña"
+ },
+ "heading": {
+  "message": "Sonido por pestaña"
+ },
+ "footer": {
+  "message": "Para añadir otra, ve a esa pestaña y vuelve a abrir este menú."
+ },
+ "style": {
+  "message": "Estilo"
+ },
+ "reset": {
+  "message": "Volver al sonido normal"
+ },
+ "offscreenReason": {
+  "message": "Cambiar el volumen y el estilo de sonido de la pestaña."
+ },
+ "cannotControl": {
+  "message": "Esta pestaña no se puede controlar. Prueba a recargarla."
+ },
+ "noneModified": {
+  "message": "Ninguna pestaña modificada"
+ },
+ "oneModified": {
+  "message": "1 pestaña modificada"
+ },
+ "manyModified": {
+  "message": "$COUNT$ pestañas modificadas",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "Volumen de $COUNT$",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Silenciado"
+ },
+ "mute": {
+  "message": "Silenciar"
+ },
+ "thisTab": {
+  "message": "Esta pestaña"
+ },
+ "styleNormal": {
+  "message": "Normal"
+ },
+ "styleVoice": {
+  "message": "Voz clara"
+ },
+ "styleBass": {
+  "message": "Más graves"
+ },
+ "styleSoft": {
+  "message": "Suave"
+ }
+}

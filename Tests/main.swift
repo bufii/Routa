@@ -220,6 +220,7 @@ expect(HeadphoneModel.unknown(speaker: false, modelUID: "1234 54c").id == "other
 var voice = Headphones.Options()
 expect(voice.read([0x47, 0x01, 0x00, 0x00], command2: true) && voice.voiceGuidance == true
        && voice.read([0x49, 0x01, 0x01, 0x00], command2: true) && voice.voiceGuidance == false, "avís de veu v2 (0 = activat)")
+expect(voice.read([0x47, 0x01, 0x00], command2: true) && voice.voiceGuidance == true, "avís de veu v2 amb resposta curta")
 voice.v1 = true
 expect(voice.read([0x47, 0x01, 0x01, 0x01], command2: true) && voice.voiceGuidance == true
        && !voice.read([0x47, 0x01, 0x01], command2: true), "avís de veu v1")

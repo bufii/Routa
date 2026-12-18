@@ -1,10 +1,10 @@
 // Cadena de so d'una pestanya: estil → volum → limitador.
-// Els mateixos estils que Sources/Apps.swift.
+// Els mateixos estils que Sources/Apps.swift. El nom de cada estil és a _locales.
 const STYLES = {
-  normal: { name: "Normal", bands: [] },
-  voice: { name: "Veu clara", bands: [["lowshelf", 150, -5, 0.7], ["peaking", 3000, 4, 0.9]] },
-  bass: { name: "Més greus", bands: [["lowshelf", 100, 5, 0.7]] },
-  soft: { name: "Suau", bands: [["peaking", 3500, -3, 0.8], ["highshelf", 8000, -5, 0.7]] },
+  normal: { name: "styleNormal", bands: [] },
+  voice: { name: "styleVoice", bands: [["lowshelf", 150, -5, 0.7], ["peaking", 3000, 4, 0.9]] },
+  bass: { name: "styleBass", bands: [["lowshelf", 100, 5, 0.7]] },
+  soft: { name: "styleSoft", bands: [["peaking", 3500, -3, 0.8], ["highshelf", 8000, -5, 0.7]] },
 };
 const DEFAULTS = { volume: 1, muted: false, style: "normal" };
 

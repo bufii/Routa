@@ -372,6 +372,7 @@
   "iniciar l'àudio": "den Ton starten",
   "música": "Musik",
   "preparar el processament": "die Verarbeitung vorbereiten",
+  "soroll": "Geräusche",
   "Índigo": "Indigo"
  },
  "en": {
@@ -747,6 +748,7 @@
   "iniciar l'àudio": "start the audio",
   "música": "music",
   "preparar el processament": "prepare the processing",
+  "soroll": "noise",
   "Índigo": "Indigo"
  },
  "es": {
@@ -1122,6 +1124,7 @@
   "iniciar l'àudio": "iniciar el audio",
   "música": "música",
   "preparar el processament": "preparar el procesamiento",
+  "soroll": "ruido",
   "Índigo": "Índigo"
  },
  "eu": {
@@ -1497,6 +1500,7 @@
   "iniciar l'àudio": "audioa abiarazi",
   "música": "musika",
   "preparar el processament": "prozesamendua prestatu",
+  "soroll": "zarata",
   "Índigo": "Indigoa"
  },
  "fr": {
@@ -1872,6 +1876,7 @@
   "iniciar l'àudio": "démarrer l'audio",
   "música": "musique",
   "preparar el processament": "préparer le traitement",
+  "soroll": "bruit",
   "Índigo": "Indigo"
  },
  "gl": {
@@ -2247,6 +2252,7 @@
   "iniciar l'àudio": "iniciar o audio",
   "música": "música",
   "preparar el processament": "preparar o procesamento",
+  "soroll": "ruído",
   "Índigo": "Índigo"
  },
  "it": {
@@ -2622,6 +2628,7 @@
   "iniciar l'àudio": "avviare l'audio",
   "música": "musica",
   "preparar el processament": "preparare l'elaborazione",
+  "soroll": "rumore",
   "Índigo": "Indaco"
  },
  "pt": {
@@ -2997,6 +3004,7 @@
   "iniciar l'àudio": "iniciar o áudio",
   "música": "música",
   "preparar el processament": "preparar o processamento",
+  "soroll": "ruído",
   "Índigo": "Índigo"
  }
 }

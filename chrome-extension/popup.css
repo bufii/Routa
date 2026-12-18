@@ -4,7 +4,7 @@
   --card: light-dark(#f1f1f1, #2a2a2a);
   --text: light-dark(#1d1d1f, #e8e8e8);
   --soft: light-dark(#6a6a6e, #a0a0a5);
-  --accent: light-dark(#5b48e0, #8f82ff);
+  --accent: light-dark(#0a84ff, #409cff);
 }
 * { box-sizing: border-box; }
 body { width: 340px; margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui; }

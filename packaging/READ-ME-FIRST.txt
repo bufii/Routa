@@ -1,0 +1,42 @@
+Routa for Mac: READ ME FIRST
+============================
+
+You need macOS 14.4 or later (Apple Silicon or Intel Mac).
+To check: Apple menu › About This Mac.
+
+1. Drag "Routa" to the "Applications" folder.
+
+2. Routa isn't on the App Store, so macOS won't open it the first time.
+   Unblock it in one of these two ways:
+
+   A) From Settings (if the message says Apple could not verify the app):
+      - Open the app from Applications. When the warning shows, click "Done".
+      - Go to System Settings › Privacy & Security.
+      - At the bottom, click "Open Anyway" next to "Routa"
+        and type your Mac's password.
+
+   B) With Terminal (if it says the app "is damaged", or if A doesn't work):
+      - Open the Terminal app (Applications › Utilities › Terminal).
+      - Paste this line and press Return:
+
+          xattr -dr com.apple.quarantine "/Applications/Routa.app"
+
+      - Now open it as usual. The app isn't damaged: this command only removes
+        the "downloaded from the internet" mark that macOS adds.
+
+   You only need to do this once.
+
+3. An icon appears in the menu bar, at the top right.
+   Accept the permissions it asks for:
+     - Audio capture: to equalize the sound.
+     - Bluetooth: to change noise cancelling on Sony headphones.
+4. To open it when the Mac starts: gear › "Open at login".
+   To change the language: gear › Language.
+
+Chrome extension (optional, volume and style per tab)
+1. Copy the "Chrome extension" folder somewhere you won't delete it,
+   for example Documents.
+2. In Chrome, open chrome://extensions and turn on "Developer mode".
+3. Click "Load unpacked" and choose that folder.
+
+To uninstall: quit the app (gear › Quit) and move "Routa" to the Trash.

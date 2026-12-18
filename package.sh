@@ -9,9 +9,10 @@ trap 'rm -rf "$STAGE"' EXIT
 DIR="$STAGE/Routa"
 mkdir -p "$DIR"
 cp -R "Routa.app" "$DIR/"
-ln -s /Applications "$DIR/Aplicacions"
-cp -R chrome-extension "$DIR/Extensió de Chrome"
-cp packaging/Com-s-instal-la.txt "$DIR/LLEGEIX-ME PRIMER.txt"
+ln -s /Applications "$DIR/Applications"
+cp -R chrome-extension "$DIR/Chrome extension"
+cp packaging/READ-ME-FIRST.txt "$DIR/READ ME FIRST.txt"
+cp packaging/Com-s-instal-la.txt "$DIR/LLEGEIX-ME (català).txt"
 mkdir -p dist
 rm -f "dist/Routa $VERSION.dmg"
 hdiutil create -quiet -volname "Routa" -srcfolder "$DIR" -fs HFS+ -format UDZO "dist/Routa $VERSION.dmg"

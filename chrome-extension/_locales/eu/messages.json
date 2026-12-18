@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: soinua fitxaka"
+ },
+ "extDescription": {
+  "message": "Bolumen eta soinu estilo desberdinak fitxa bakoitzerako."
+ },
+ "actionTitle": {
+  "message": "Fitxa honen soinua"
+ },
+ "heading": {
+  "message": "Soinua fitxaka"
+ },
+ "footer": {
+  "message": "Beste bat gehitzeko, joan fitxa horretara eta ireki berriro menu hau."
+ },
+ "style": {
+  "message": "Estiloa"
+ },
+ "reset": {
+  "message": "Itzuli soinu arruntera"
+ },
+ "offscreenReason": {
+  "message": "Fitxaren bolumena eta soinu estiloa aldatzea."
+ },
+ "cannotControl": {
+  "message": "Fitxa hau ezin da kontrolatu. Saiatu berriro kargatzen."
+ },
+ "noneModified": {
+  "message": "Ez da fitxarik aldatu"
+ },
+ "oneModified": {
+  "message": "Fitxa 1 aldatuta"
+ },
+ "manyModified": {
+  "message": "$COUNT$ fitxa aldatuta",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "$COUNT$ bolumena",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Isilduta"
+ },
+ "mute": {
+  "message": "Isilarazi"
+ },
+ "thisTab": {
+  "message": "Fitxa hau"
+ },
+ "styleNormal": {
+  "message": "Arrunta"
+ },
+ "styleVoice": {
+  "message": "Ahots argia"
+ },
+ "styleBass": {
+  "message": "Baxu gehiago"
+ },
+ "styleSoft": {
+  "message": "Leuna"
+ }
+}

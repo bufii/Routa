@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: Ton pro Tab"
+ },
+ "extDescription": {
+  "message": "Eigene Lautstärke und eigener Klangstil für jeden Tab."
+ },
+ "actionTitle": {
+  "message": "Ton dieses Tabs"
+ },
+ "heading": {
+  "message": "Ton pro Tab"
+ },
+ "footer": {
+  "message": "Um einen weiteren hinzuzufügen, wechsle zu diesem Tab und öffne das Menü erneut."
+ },
+ "style": {
+  "message": "Stil"
+ },
+ "reset": {
+  "message": "Zurück zum normalen Ton"
+ },
+ "offscreenReason": {
+  "message": "Lautstärke und Klangstil des Tabs ändern."
+ },
+ "cannotControl": {
+  "message": "Dieser Tab lässt sich nicht steuern. Lade ihn neu."
+ },
+ "noneModified": {
+  "message": "Kein Tab geändert"
+ },
+ "oneModified": {
+  "message": "1 Tab geändert"
+ },
+ "manyModified": {
+  "message": "$COUNT$ Tabs geändert",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "Lautstärke von $COUNT$",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Stumm"
+ },
+ "mute": {
+  "message": "Stumm"
+ },
+ "thisTab": {
+  "message": "Dieser Tab"
+ },
+ "styleNormal": {
+  "message": "Normal"
+ },
+ "styleVoice": {
+  "message": "Klare Stimme"
+ },
+ "styleBass": {
+  "message": "Mehr Bass"
+ },
+ "styleSoft": {
+  "message": "Sanft"
+ }
+}

@@ -8,7 +8,9 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
 for arch in arm64 x86_64; do
-  swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos14.4" Sources/*.swift -o "$TMP/$arch"
+  swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos14.4" -Xlinker -dead_strip \
+    Sources/*.swift -o "$TMP/$arch"
+  strip -x "$TMP/$arch"   # sense els símbols de depuració, ocupa menys de la meitat
 done
 
 rm -rf "$APP"
@@ -25,8 +27,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleExecutable</key><string>Routa</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.3.0</string>
-  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundleShortVersionString</key><string>1.3.1</string>
+  <key>CFBundleVersion</key><string>5</string>
   <key>CFBundleDevelopmentRegion</key><string>ca</string>
   <key>LSMinimumSystemVersion</key><string>14.4</string>
   <key>LSUIElement</key><true/>

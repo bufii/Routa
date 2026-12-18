@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: son por lapela"
+ },
+ "extDescription": {
+  "message": "Volume e estilo de son distintos para cada lapela."
+ },
+ "actionTitle": {
+  "message": "Son desta lapela"
+ },
+ "heading": {
+  "message": "Son por lapela"
+ },
+ "footer": {
+  "message": "Para engadir outra, vai a esa lapela e volve abrir este menú."
+ },
+ "style": {
+  "message": "Estilo"
+ },
+ "reset": {
+  "message": "Volver ao son normal"
+ },
+ "offscreenReason": {
+  "message": "Cambiar o volume e o estilo de son da lapela."
+ },
+ "cannotControl": {
+  "message": "Esta lapela non se pode controlar. Proba a recargala."
+ },
+ "noneModified": {
+  "message": "Ningunha lapela modificada"
+ },
+ "oneModified": {
+  "message": "1 lapela modificada"
+ },
+ "manyModified": {
+  "message": "$COUNT$ lapelas modificadas",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "Volume de $COUNT$",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Silenciado"
+ },
+ "mute": {
+  "message": "Silenciar"
+ },
+ "thisTab": {
+  "message": "Esta lapela"
+ },
+ "styleNormal": {
+  "message": "Normal"
+ },
+ "styleVoice": {
+  "message": "Voz clara"
+ },
+ "styleBass": {
+  "message": "Máis graves"
+ },
+ "styleSoft": {
+  "message": "Suave"
+ }
+}

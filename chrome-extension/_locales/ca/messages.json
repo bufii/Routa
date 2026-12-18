@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: so per pestanyes"
+ },
+ "extDescription": {
+  "message": "Volum i estil de so diferents per a cada pestanya."
+ },
+ "actionTitle": {
+  "message": "So d'aquesta pestanya"
+ },
+ "heading": {
+  "message": "So per pestanyes"
+ },
+ "footer": {
+  "message": "Per afegir-ne una altra, ves a aquella pestanya i torna a obrir aquest menú."
+ },
+ "style": {
+  "message": "Estil"
+ },
+ "reset": {
+  "message": "Torna al so normal"
+ },
+ "offscreenReason": {
+  "message": "Canviar el volum i l'estil del so de la pestanya."
+ },
+ "cannotControl": {
+  "message": "Aquesta pestanya no es pot controlar. Prova de recarregar-la."
+ },
+ "noneModified": {
+  "message": "Cap pestanya modificada"
+ },
+ "oneModified": {
+  "message": "1 pestanya modificada"
+ },
+ "manyModified": {
+  "message": "$COUNT$ pestanyes modificades",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "Volum de $COUNT$",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Silenciat"
+ },
+ "mute": {
+  "message": "Silencia"
+ },
+ "thisTab": {
+  "message": "Aquesta pestanya"
+ },
+ "styleNormal": {
+  "message": "Normal"
+ },
+ "styleVoice": {
+  "message": "Veu clara"
+ },
+ "styleBass": {
+  "message": "Més greus"
+ },
+ "styleSoft": {
+  "message": "Suau"
+ }
+}

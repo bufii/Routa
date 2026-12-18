@@ -11,7 +11,7 @@ enum AppKind: String, CaseIterable, Identifiable {
     var name: String {
         switch self {
         case .calls: return tr("Trucades i reunions")
-        case .music: return "Música"
+        case .music: return tr("Música")
         case .spoken: return tr("Pòdcasts i llibres")
         case .video: return tr("Vídeo")
         }

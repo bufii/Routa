@@ -1,0 +1,72 @@
+{
+ "extName": {
+  "message": "Routa: som por separador"
+ },
+ "extDescription": {
+  "message": "Volume e estilo de som diferentes para cada separador."
+ },
+ "actionTitle": {
+  "message": "Som deste separador"
+ },
+ "heading": {
+  "message": "Som por separador"
+ },
+ "footer": {
+  "message": "Para adicionar outro, vai a esse separador e volta a abrir este menu."
+ },
+ "style": {
+  "message": "Estilo"
+ },
+ "reset": {
+  "message": "Voltar ao som normal"
+ },
+ "offscreenReason": {
+  "message": "Mudar o volume e o estilo de som do separador."
+ },
+ "cannotControl": {
+  "message": "Este separador não pode ser controlado. Experimenta recarregá-lo."
+ },
+ "noneModified": {
+  "message": "Nenhum separador alterado"
+ },
+ "oneModified": {
+  "message": "1 separador alterado"
+ },
+ "manyModified": {
+  "message": "$COUNT$ separadores alterados",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "volumeOf": {
+  "message": "Volume de $COUNT$",
+  "placeholders": {
+   "count": {
+    "content": "$1"
+   }
+  }
+ },
+ "muted": {
+  "message": "Silenciado"
+ },
+ "mute": {
+  "message": "Silenciar"
+ },
+ "thisTab": {
+  "message": "Este separador"
+ },
+ "styleNormal": {
+  "message": "Normal"
+ },
+ "styleVoice": {
+  "message": "Voz clara"
+ },
+ "styleBass": {
+  "message": "Mais graves"
+ },
+ "styleSoft": {
+  "message": "Suave"
+ }
+}

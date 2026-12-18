@@ -1,10 +1,10 @@
-Routa per a Mac: LLEGEIX-ME PRIMER
-===================================
+Routa per a Mac: com s'instal·la
+================================
 
 Cal macOS 14.4 o posterior (Mac amb Apple Silicon o Intel).
 Per saber-ho: menú Apple › Quant a aquest Mac.
 
-1. Arrossega «Routa» a la carpeta «Aplicacions».
+1. Arrossega «Routa» a la carpeta «Applications» (Aplicacions).
 
 2. L'app no està publicada a l'App Store, i per això macOS no la deixa obrir
    la primera vegada. Desbloqueja-la d'una d'aquestes dues maneres:
@@ -29,11 +29,12 @@ Per saber-ho: menú Apple › Quant a aquest Mac.
 3. Surt una icona d'auriculars a la barra de menú, a dalt a la dreta.
    Accepta els permisos que demana:
      - Captura d'àudio: per equalitzar el so.
-     - Bluetooth: per canviar la cancel·lació de soroll dels Sony WF-1000XM5.
+     - Bluetooth: per canviar la cancel·lació de soroll dels auriculars Sony.
 4. Perquè s'obri sola en encendre el Mac: engranatge › «Obre en iniciar sessió».
+   Per canviar l'idioma: engranatge › Idioma.
 
 Extensió de Chrome (opcional, volum i estil per pestanya)
-1. Copia la carpeta «Extensió de Chrome» en un lloc on no l'esborris,
+1. Copia la carpeta «Chrome extension» en un lloc on no l'esborris,
    per exemple a Documents.
 2. A Chrome, obre chrome://extensions i activa el «Mode de desenvolupador».
 3. Clica «Carrega una extensió sense empaquetar» i tria aquella carpeta.
