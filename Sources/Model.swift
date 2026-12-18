@@ -12,11 +12,11 @@ enum Mode: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .silence: return "Silenci"
-        case .music: return "Música"
-        case .cancelling: return "Cancel·lació"
-        case .ambient: return "Ambient"
-        case .off: return "Apagat"
+        case .silence: return tr("Silenci")
+        case .music: return tr("Música")
+        case .cancelling: return tr("Cancel·lació")
+        case .ambient: return tr("Ambient")
+        case .off: return tr("Apagat")
         }
     }
     var icon: String {
@@ -32,20 +32,20 @@ enum Mode: String, CaseIterable, Identifiable {
     var color: Color { Theme.color(Theme.Item(rawValue: rawValue)!) }
     var title: String {
         switch self {
-        case .silence: return "Silenci màxim, sense música"
-        case .music: return "Aïllament amb música"
-        case .cancelling: return "Només cancel·lació de soroll"
-        case .ambient: return "Sents el que t'envolta"
-        case .off: return "Sense cancel·lació ni so ambient"
+        case .silence: return tr("Silenci màxim, sense música")
+        case .music: return tr("Aïllament amb música")
+        case .cancelling: return tr("Només cancel·lació de soroll")
+        case .ambient: return tr("Sents el que t'envolta")
+        case .off: return tr("Sense cancel·lació ni so ambient")
         }
     }
     var detail: String {
         switch self {
-        case .silence: return "Cancel·la el soroll i hi afegeix un so suau que tapa la resta. Si poses música, desapareix."
-        case .music: return "Cancel·la el soroll i apuja les parts fluixes de la música perquè no se't coli res."
-        case .cancelling: return "La cancel·lació dels auriculars, sense afegir-hi res més."
-        case .ambient: return "Deixa entrar veus i sons de fora. Tria quant en vols sentir."
-        case .off: return "Els auriculars només reprodueixen el so."
+        case .silence: return tr("Cancel·la el soroll i hi afegeix un so suau que tapa la resta. Si poses música, desapareix.")
+        case .music: return tr("Cancel·la el soroll i apuja les parts fluixes de la música perquè no se't coli res.")
+        case .cancelling: return tr("La cancel·lació dels auriculars, sense afegir-hi res més.")
+        case .ambient: return tr("Deixa entrar veus i sons de fora. Tria quant en vols sentir.")
+        case .off: return tr("Els auriculars només reprodueixen el so.")
         }
     }
 }
@@ -93,6 +93,13 @@ final class Model: ObservableObject {
     @Published var advancedEQ: Bool { didSet { defaults.set(advancedEQ, forKey: "advancedEQ"); refresh() } }
     /// Equalitzador avançat com una línia que pots arrossegar, en lloc de barres.
     @Published var eqLine: Bool { didSet { defaults.set(eqLine, forKey: "eqLine") } }
+    /// L'idioma de l'app. «Automàtic» fa servir el del Mac (o l'anglès si no el sap parlar).
+    @Published var language: Language = Language.current {
+        didSet {
+            Language.current = language
+            defaults.set(language == .system ? nil : language.rawValue, forKey: "language")
+        }
+    }
     @Published private(set) var imported: [Band] = []
 
     // Aplicacions.
@@ -327,7 +334,7 @@ final class Model: ObservableObject {
 
     private static func presets(_ headphone: HeadphoneModel?, _ imported: [Band]) -> [Preset] {
         (headphone?.presets ?? []) + [.original]
-            + (imported.isEmpty ? [] : [Preset(name: "Importat", detail: "La correcció que has importat.", bands: imported)])
+            + (imported.isEmpty ? [] : [Preset(name: "Importat", detail: tr("La correcció que has importat."), bands: imported)])
     }
 
     /// La sortida que ajustes: la triada si encara sona, si no la principal.
@@ -798,7 +805,7 @@ final class Model: ObservableObject {
 
     func addCurrentNetwork() {
         guard let network, currentRule == nil else { return }
-        networkRules.append(NetworkRule(id: network, name: "Xarxa \(networkRules.count + 1)", mode: mode.rawValue))
+        networkRules.append(NetworkRule(id: network, name: tr("Xarxa \(networkRules.count + 1)"), mode: mode.rawValue))
         lastNetwork = network
     }
 
@@ -840,7 +847,7 @@ final class Model: ObservableObject {
                 if part.level >= 30 { warned.remove(key) }
                 guard part.level <= 20, !warned.contains(key) else { continue }
                 warned.insert(key)
-                notify("Bateria baixa: \(output.name)", "\(part.name) és al \(part.level) %.")
+                notify(tr("Bateria baixa: \(output.name)"), tr("\(part.name) és al \(part.level) %."))
             }
         }
     }
@@ -887,16 +894,16 @@ final class Model: ObservableObject {
         case .noise, .silence:
             if command == .noise { tapAction(.noise) }
             else { select(mode == .silence ? (canControlNoise ? .cancelling : .off) : .silence) }
-            (symbol, text) = (mode.icon, "Mode: \(mode.name)")
+            (symbol, text) = (mode.icon, tr("Mode: \(mode.name)"))
         case .boost:
             boosting.toggle()
-            (symbol, text) = ("speaker.wave.3.fill", boosting ? "Volum extra activat" : "Volum extra apagat")
+            (symbol, text) = ("speaker.wave.3.fill", boosting ? tr("Volum extra activat") : tr("Volum extra apagat"))
         case .equalizer:
             enabled.toggle()
-            (symbol, text) = ("slider.vertical.3", enabled ? "Equalitzador: \(presets[preset].name)" : "Equalitzador apagat")
+            (symbol, text) = ("slider.vertical.3", enabled ? tr("Equalitzador: \(loc(presets[preset].name))") : tr("Equalitzador apagat"))
         case .night:
             nightMode.toggle()
-            (symbol, text) = ("moon.stars.fill", nightMode ? "Mode nit activat" : "Mode nit apagat")
+            (symbol, text) = ("moon.stars.fill", nightMode ? tr("Mode nit activat") : tr("Mode nit apagat"))
         }
         Hud.shared.show(symbol, text, shortcut: shortcut(command).text)
     }

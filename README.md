@@ -6,8 +6,6 @@
 
 Routa started as a companion for the Sony WF-1000XM5, but it works with any headphones or speakers. It installs no drivers and records or sends nothing.
 
-> [!NOTE]
-> The app's interface is in Catalan for now.
 
 ## Features
 
@@ -26,7 +24,8 @@ Routa started as a companion for the Sony WF-1000XM5, but it works with any head
 - **Taps:** choose what 1, 2 and 3 taps do on each side (next or previous song, restart, skip 10 s back or forward, repeat, shuffle, volume, noise mode, boost…).
 - **Any Sony:** noise cancelling, ambient sound and battery for Sony headphones with a control channel (protocol v1 and v2, detected on connection), even models not on the list. Voice prompts can be turned off. Taps and the wear sensor are WF-1000XM5 only for now.
 - **Keyboard shortcuts:** ⌃⌥⌘N noise mode, ⌃⌥⌘S Silence, ⌃⌥⌘B boost, ⌃⌥⌘E equalizer and ⌃⌥⌘M night mode by default. They can be changed, and a small banner shows what each one did.
-- **Colors:** pick the color of each noise mode and of the equalizer under Advanced › Personalització.
+- **Colors:** pick the color of each noise mode and of the equalizer under Advanced › Customization.
+- **Languages:** English, Catalan, Spanish, Basque, Galician, French, German, Italian and Portuguese. It follows the Mac's language, and you can change it from the gear menu or Advanced › Customization.
 - **Chrome extension:** volume and style for each tab.
 - **Remembers settings** for each model and switches when you change headphones. The menu bar icon shows headphones or a speaker depending on what is connected.
 
@@ -41,7 +40,7 @@ The panel has two tabs, **So** (Sound) and **Apps i sortides** (Apps and outputs
 
 ## Install
 
-**The easy way:** download `Routa 1.2.0.dmg` from this repository's *Releases* page, open it and drag the app to Applications. It includes the Chrome extension and instructions.
+**The easy way:** download `Routa 1.3.0.dmg` from this repository's *Releases* page, open it and drag the app to Applications. It includes the Chrome extension and instructions.
 
 The app is not signed with a paid Apple certificate, so macOS warns the first time. Open System Settings › Privacy & Security and click **Open Anyway**. If macOS says the app is damaged, run this once in Terminal:
 
@@ -75,15 +74,15 @@ Don't use Routa together with SoundSource or a similar app: both play the sound 
 
 ## Listening on more than one device
 
-1. Go to **Apps i sortides** › **Sortides** and connect or switch on the outputs you want. You can connect several Bluetooth headphones at once.
-2. Choose **El mateix a totes** (the same on all) or **Tria per a cadascuna** (choose for each) and pick which apps play on each output.
-3. To change the equalizer or noise mode of one device, pick it under **Quin dispositiu vols ajustar?** on the Sound tab.
+1. Go to **Apps & outputs** › **Outputs** and connect or switch on the outputs you want. You can connect several Bluetooth headphones at once.
+2. Choose **Same on all** or **Choose for each** and pick which apps play on each output.
+3. To change the equalizer or noise mode of one device, pick it under **Which device do you want to adjust?** on the Sound tab.
 
 Each output uses the correction for its own model. Each device also has its own delay (Bluetooth much more than a cable): Routa delays the faster ones so they play together with the slowest, and a tick test lets you fine-tune each one by ear.
 
 ## Taps and sensor (WF-1000XM5)
 
-Under **Configuració avançada** you can set what each side does, pause when you take them out, auto power off, Speak-to-Chat and voice prompts. The earbuds remember these settings, also on your phone.
+Under **Advanced settings** you can set what each side does, pause when you take them out, auto power off, Speak-to-Chat and voice prompts. The earbuds remember these settings, also on your phone.
 
 With custom taps on, Routa makes one side the "music" side and the other the "noise" side. Music-side taps reach the Mac as playback commands. Noise-side taps are counted over Sony's channel: Routa restores the mode you had and runs your action. One tap on the music side arrives exactly like the wear sensor's pause, so changing it means turning off pause-on-removal. With other brands (AirPods, for example) the Mac can't tell which side you tapped, so both sides do the same.
 
@@ -99,7 +98,7 @@ It needs Chrome 116 or later. While it controls a tab, full-screen video may sta
 
 ## Supported devices
 
-Routa detects the model by the ID the device reports over Bluetooth, so it works even if you renamed it. If it guesses wrong, choose the model under **Quin model és?**
+Routa detects the model by the ID the device reports over Bluetooth, so it works even if you renamed it. If it guesses wrong, choose the model under **Which model is it?**
 
 | Model | Correction | Auto-detected | Noise control |
 |---|:-:|:-:|:-:|
@@ -118,9 +117,9 @@ Speaker styles are not based on measurements (AutoEq only measures headphones): 
 
 <img src="docs/panel-altres.png" width="300" align="right" alt="Guide to adapt other headphones">
 
-1. Choose **Altres auriculars** (other headphones).
+1. Choose **Other headphones**.
 2. Find your model in the [AutoEq results](https://github.com/jaakkopasanen/AutoEq/tree/master/results) and download its `ParametricEQ.txt`.
-3. Go to the gear menu › **Importa una correcció AutoEq…**
+3. Go to the gear menu › **Import an AutoEq correction…**
 4. Fine-tune with the sliders.
 
 <br clear="right">
@@ -168,6 +167,7 @@ Then check and build: `./test.sh && ./build.sh`
 | `AudioEngine.swift` | Captures the Mac's sound with a Core Audio *process tap* and plays it back processed |
 | `DSP.swift` | Equalizer filters |
 | `Theme.swift` | Colors you can change |
+| `Language.swift` | Languages; the texts are in `Resources/translations.json` |
 | `Booster.swift` | Leveling, natural sound, volume boost and limiter |
 | `Isolation.swift` | Masking sound, quiet-passage lift, hearing test tone and output sync |
 | `Remote.swift` | Tap actions |

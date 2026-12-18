@@ -10,19 +10,19 @@ enum AppKind: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .calls: return "Trucades i reunions"
+        case .calls: return tr("Trucades i reunions")
         case .music: return "Música"
-        case .spoken: return "Pòdcasts i llibres"
-        case .video: return "Vídeo"
+        case .spoken: return tr("Pòdcasts i llibres")
+        case .video: return tr("Vídeo")
         }
     }
 
     var examples: String {
         switch self {
-        case .calls: return "Zoom, Teams, FaceTime, Discord, WhatsApp…"
-        case .music: return "Spotify, Música, Tidal, Deezer…"
-        case .spoken: return "Podcasts, Llibres, Pocket Casts…"
-        case .video: return "TV, VLC, IINA, QuickTime…"
+        case .calls: return tr("Zoom, Teams, FaceTime, Discord, WhatsApp…")
+        case .music: return tr("Spotify, Música, Tidal, Deezer…")
+        case .spoken: return tr("Podcasts, Llibres, Pocket Casts…")
+        case .video: return tr("TV, VLC, IINA, QuickTime…")
         }
     }
 
@@ -87,14 +87,21 @@ struct BatteryPart: Equatable {
     let label: String   // "E", "D", "estoig" o ""
     let level: Int
 
-    var text: String { label.isEmpty ? "\(level) %" : "\(label) \(level) %" }
+    var text: String {
+        switch label {
+        case "": return "\(level) %"
+        case "E": return tr("E \(level) %")
+        case "D": return tr("D \(level) %")
+        default: return tr("estoig \(level) %")
+        }
+    }
     /// Per als avisos: «L'auricular esquerre», «L'estoig»…
     var name: String {
         switch label {
-        case "E": return "L'auricular esquerre"
-        case "D": return "L'auricular dret"
-        case "estoig": return "L'estoig"
-        default: return "La bateria"
+        case "E": return tr("L'auricular esquerre")
+        case "D": return tr("L'auricular dret")
+        case "estoig": return tr("L'estoig")
+        default: return tr("La bateria")
         }
     }
 }
@@ -167,7 +174,7 @@ struct Shortcut: Codable, Equatable {
         if flags.contains(.option) { modifiers |= optionKey }
         if flags.contains(.control) { modifiers |= controlKey }
         if flags.contains(.shift) { modifiers |= shiftKey }
-        let names: [UInt16: String] = [123: "←", 124: "→", 125: "↓", 126: "↑", 49: "Espai", 36: "↩", 51: "⌫",
+        let names: [UInt16: String] = [123: "←", 124: "→", 125: "↓", 126: "↑", 49: tr("Espai"), 36: "↩", 51: "⌫",
                                        122: "F1", 120: "F2", 99: "F3", 118: "F4", 96: "F5", 97: "F6"]
         guard let key = names[event.keyCode] ?? event.charactersIgnoringModifiers?.uppercased(), !key.isEmpty else { return nil }
         self.init(keyCode: UInt32(event.keyCode), modifiers: UInt32(modifiers), key: key)
@@ -196,11 +203,11 @@ final class HotKeys {
 
         var name: String {
             switch self {
-            case .noise: return "Canvia el mode de soroll"
-            case .silence: return "Silenci (activa/desactiva)"
-            case .boost: return "Volum extra"
-            case .equalizer: return "Equalitzador"
-            case .night: return "Mode nit"
+            case .noise: return tr("Canvia el mode de soroll")
+            case .silence: return tr("Silenci (activa/desactiva)")
+            case .boost: return tr("Volum extra")
+            case .equalizer: return tr("Equalitzador")
+            case .night: return tr("Mode nit")
             }
         }
 

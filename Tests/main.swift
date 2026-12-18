@@ -1,6 +1,8 @@
 // Proves del processament de so i de les dades. S'executen amb ./test.sh
 import Foundation
 
+Language.current = .ca   // els textos de les proves són en català
+
 var failures = 0
 func expect(_ ok: Bool, _ what: String) {
     print(ok ? "  ok    \(what)" : "  FALLA \(what)")
@@ -225,5 +227,16 @@ expect([BatteryPart(label: "E", level: 15), BatteryPart(label: "estoig", level: 
        && BatteryPart(label: "E", level: 15).name == "L'auricular esquerre", "text de la bateria")
 expect(fineControls.count == 10 && fineControls[5].name == "1k" && fineControls[0].band(3).kind == .lowShelf, "equalitzador de deu bandes")
 
+print("Idiomes")
+Language.current = .en
+expect(BatteryPart(label: "E", level: 15).name == "The left earbud", "traducció a l'anglès")
+expect(tr("Volum de \("Spotify")") == "Spotify volume", "traducció amb un valor a dins")
+Language.current = .de
+expect(tr("Drecera per a \("A"): \("B"). Clica per canviar-la.") == "Kurzbefehl für A: B. Zum Ändern klicken.", "dos valors en alemany")
+expect(loc("WONDERBOOM") == "WONDERBOOM", "els noms sense traducció es queden igual")
+Language.current = .ca
+expect(tr("Volum de \("x")") == "Volum de x", "el català fa servir el text del codi")
+
 print(failures == 0 ? "\nTot correcte." : "\n\(failures) proves han fallat.")
 exit(failures == 0 ? 0 : 1)
+

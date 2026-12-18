@@ -32,7 +32,7 @@ final class AudioEngine {
                 description.isPrivate = true
                 description.muteBehavior = .mutedWhenTapped
                 var tap = AudioObjectID(kAudioObjectUnknown)
-                try check(AudioHardwareCreateProcessTap(description, &tap), "crear la captura")
+                try check(AudioHardwareCreateProcessTap(description, &tap), tr("crear la captura"))
                 taps.append(tap)
             }
 
@@ -48,7 +48,7 @@ final class AudioEngine {
                 },
             ]
             try check(AudioHardwareCreateAggregateDevice(aggregate as CFDictionary, &deviceID),
-                      "crear el dispositiu intern")
+                      tr("crear el dispositiu intern"))
 
             // Menys mostres per cicle, menys retard: 128 són 2,7 ms a 48 kHz.
             var range = AudioValueRange(mMinimum: 0, mMaximum: 0)
@@ -66,8 +66,8 @@ final class AudioEngine {
             try check(AudioDeviceCreateIOProcIDWithBlock(&procID, deviceID, nil) { _, input, _, output, time in
                 let host = time.pointee.mFlags.contains(.hostTimeValid) ? Double(time.pointee.mHostTime) * tick : nil
                 Self.render(input, output, mix, strips, tone, delay, rate, host, equalizer, booster, isolation)
-            }, "preparar el processament")
-            try check(AudioDeviceStart(deviceID, procID), "iniciar l'àudio")
+            }, tr("preparar el processament"))
+            try check(AudioDeviceStart(deviceID, procID), tr("iniciar l'àudio"))
         } catch {
             stop()
             throw error
@@ -151,7 +151,7 @@ final class AudioEngine {
     }
 
     private func check(_ status: OSStatus, _ step: String) throws {
-        if status != noErr { throw Failure(message: "No s'ha pogut \(step) (error \(status)).") }
+        if status != noErr { throw Failure(message: tr("No s'ha pogut \(step) (error \(status)).")) }
     }
 }
 

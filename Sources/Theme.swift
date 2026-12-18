@@ -15,7 +15,7 @@ enum Theme {
 
         var name: String {
             switch self {
-            case .equalizer: return "Equalitzador"
+            case .equalizer: return tr("Equalitzador")
             default: return Mode(rawValue: rawValue)!.name
             }
         }

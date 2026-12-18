@@ -9,20 +9,20 @@ struct Panel: View {
         VStack(alignment: .leading, spacing: 12) {
             header
             if model.tab == .advanced {
-                Button { model.tab = .sound } label: { Label("Torna", systemImage: "chevron.left") }
+                Button { model.tab = .sound } label: { Label(tr("Torna"), systemImage: "chevron.left") }
                     .buttonStyle(.link)
             } else {
-                Picker("Secció", selection: $model.tab) {
-                    ForEach(Tab.main) { Text($0.rawValue).tag($0) }
+                Picker(tr("Secció"), selection: $model.tab) {
+                    ForEach(Tab.main) { Text(loc($0.rawValue)).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
             }
             if model.soundSourceOpen {
                 card(.orange) {
-                    Text("SoundSource està obert i reprodueix una còpia del so: ho sentiràs tot doblat. Fes servir només una de les dues apps.")
+                    Text(tr("SoundSource està obert i reprodueix una còpia del so: ho sentiràs tot doblat. Fes servir només una de les dues apps."))
                         .font(.callout).fixedSize(horizontal: false, vertical: true)
-                    Button("Tanca SoundSource") { model.quitSoundSource() }
+                    Button(tr("Tanca SoundSource")) { model.quitSoundSource() }
                 }
             }
             scrolling(VStack(alignment: .leading, spacing: 12) {
@@ -37,6 +37,7 @@ struct Panel: View {
         .padding(16)
         .padding(.bottom, -10)
         .frame(width: 380)
+        .id(model.language)
         .animation(.easeOut(duration: 0.15), value: model.mode)
         .animation(.easeOut(duration: 0.15), value: model.expanded)
     }
@@ -64,15 +65,15 @@ struct Panel: View {
     private var connectMenu: some View {
         Menu {
             if model.bluetoothOff {
-                Text("El Bluetooth està apagat")
-                Button("Obre els ajustos de Bluetooth") { open("com.apple.BluetoothSettings") }
+                Text(tr("El Bluetooth està apagat"))
+                Button(tr("Obre els ajustos de Bluetooth")) { open("com.apple.BluetoothSettings") }
             } else if model.paired.isEmpty {
-                Text("Tots els dispositius enllaçats ja estan connectats")
-                Button("Enllaça'n de nous…") { open("com.apple.BluetoothSettings") }
+                Text(tr("Tots els dispositius enllaçats ja estan connectats"))
+                Button(tr("Enllaça'n de nous…")) { open("com.apple.BluetoothSettings") }
             } else {
-                Section("Connecta i fes servir") {
+                Section(tr("Connecta i fes servir")) {
                     ForEach(model.paired) { device in
-                        Button(model.isConnecting(device) ? "\(device.name) (connectant…)" : device.name) { model.use(device) }
+                        Button(model.isConnecting(device) ? tr("\(device.name) (connectant…)") : device.name) { model.use(device) }
                             .disabled(model.isConnecting(device))
                     }
                 }
@@ -84,8 +85,8 @@ struct Panel: View {
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("Connecta uns auriculars")
-        .accessibilityLabel("Connecta uns auriculars")
+        .help(tr("Connecta uns auriculars"))
+        .accessibilityLabel(tr("Connecta uns auriculars"))
         .onAppear { model.updatePaired() }
     }
 
@@ -99,14 +100,14 @@ struct Panel: View {
         if model.headphone != nil {
             if [HeadphoneModel.other.id, HeadphoneModel.otherSony.id].contains(model.headphone?.id) && model.imported.isEmpty { guide }
             if model.headphone?.isSpeaker != true {
-                Fold(title: "Soroll", icon: model.mode.icon, summary: title, expanded: fold("noise")) { noise }
+                Fold(title: tr("Soroll"), icon: model.mode.icon, summary: title, expanded: fold("noise")) { noise }
             }
-            Fold(title: "Equalitzador", icon: "slider.vertical.3", summary: model.enabled ? model.presets[model.preset].name : "Apagat",
+            Fold(title: tr("Equalitzador"), icon: "slider.vertical.3", summary: model.enabled ? loc(model.presets[model.preset].name) : tr("Apagat"),
                  expanded: fold("eq"), toggle: $model.enabled) { sound }
-            Fold(title: "Volum extra", icon: "speaker.wave.3.fill",
-                 summary: model.boosting ? String(format: "+%.0f dB", model.boost) : "Apagat",
+            Fold(title: tr("Volum extra"), icon: "speaker.wave.3.fill",
+                 summary: model.boosting ? String(format: "+%.0f dB", model.boost) : tr("Apagat"),
                  expanded: fold("volume"), toggle: $model.boosting) { volume }
-            Fold(title: "Millores", icon: "sparkles", summary: improvementsSummary, expanded: fold("better")) { improvements }
+            Fold(title: tr("Millores"), icon: "sparkles", summary: improvementsSummary, expanded: fold("better")) { improvements }
         }
     }
 
@@ -121,53 +122,56 @@ struct Panel: View {
                 .background(model.mode.color.gradient, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text(model.focused?.name ?? "Sense sortida de so").font(.title3.weight(.semibold)).lineLimit(1)
+                Text(model.focused?.name ?? tr("Sense sortida de so")).font(.title3.weight(.semibold)).lineLimit(1)
                 HStack(spacing: 5) {
                     Circle().fill(statusColor).frame(width: 7, height: 7)
                     Text(statusText).font(.callout).foregroundStyle(.secondary).lineLimit(1)
                     if let battery = model.battery(model.focused) {
                         Label(battery, systemImage: "battery.75percent")
                             .font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
-                            .accessibilityLabel("Bateria: \(battery)")
+                            .accessibilityLabel(tr("Bateria: \(battery)"))
                     }
                 }
             }
             Spacer()
             connectMenu
             Menu {
-                Button("Configuració avançada i tocs") { model.tab = .advanced }
+                Button(tr("Configuració avançada i tocs")) { model.tab = .advanced }
                 Divider()
-                Toggle("Obre en iniciar sessió", isOn: Binding(get: { model.opensAtLogin },
+                Picker(tr("Idioma"), selection: $model.language) {
+                    ForEach(Language.allCases) { Text($0.name).tag($0) }
+                }
+                Toggle(tr("Obre en iniciar sessió"), isOn: Binding(get: { model.opensAtLogin },
                                                                set: { model.opensAtLogin = $0 }))
                 Divider()
-                Button("Importa una correcció AutoEq…", action: importFile).disabled(model.headphone == nil)
-                if !model.imported.isEmpty { Button("Treu la correcció importada") { model.removeImported() } }
+                Button(tr("Importa una correcció AutoEq…"), action: importFile).disabled(model.headphone == nil)
+                if !model.imported.isEmpty { Button(tr("Treu la correcció importada")) { model.removeImported() } }
                 Divider()
-                Button("Permís de Bluetooth…") { openPrivacy("Privacy_Bluetooth") }
-                Button("Permís de captura d'àudio…") { openPrivacy("Privacy_ScreenCapture") }
+                Button(tr("Permís de Bluetooth…")) { openPrivacy("Privacy_Bluetooth") }
+                Button(tr("Permís de captura d'àudio…")) { openPrivacy("Privacy_ScreenCapture") }
                 Divider()
-                Button("Surt") { NSApplication.shared.terminate(nil) }
+                Button(tr("Surt")) { NSApplication.shared.terminate(nil) }
             } label: {
                 Image(systemName: "gearshape").font(.system(size: 15))
             }
             .menuStyle(.borderlessButton)
             .menuIndicator(.hidden)
             .fixedSize()
-            .accessibilityLabel("Opcions")
+            .accessibilityLabel(tr("Opcions"))
         }
     }
 
     private var chooser: some View {
-        Picker("Quin model és?", selection: Binding(get: { model.headphone?.id },
+        Picker(tr("Quin model és?"), selection: Binding(get: { model.headphone?.id },
                                                               set: { model.assign($0) })) {
-            Text("Cap: no toquis el so").tag(String?.none)
-            Section("Auriculars") {
-                ForEach(HeadphoneModel.all.filter { !$0.isSpeaker }) { Text($0.name).tag(Optional($0.id)) }
-                Text(HeadphoneModel.otherSony.name).tag(Optional(HeadphoneModel.otherSony.id))
-                Text(HeadphoneModel.other.name).tag(Optional(HeadphoneModel.other.id))
+            Text(tr("Cap: no toquis el so")).tag(String?.none)
+            Section(tr("Auriculars")) {
+                ForEach(HeadphoneModel.all.filter { !$0.isSpeaker }) { Text(loc($0.name)).tag(Optional($0.id)) }
+                Text(loc(HeadphoneModel.otherSony.name)).tag(Optional(HeadphoneModel.otherSony.id))
+                Text(loc(HeadphoneModel.other.name)).tag(Optional(HeadphoneModel.other.id))
             }
-            Section("Altaveus") {
-                ForEach(HeadphoneModel.all.filter(\.isSpeaker)) { Text($0.name).tag(Optional($0.id)) }
+            Section(tr("Altaveus")) {
+                ForEach(HeadphoneModel.all.filter(\.isSpeaker)) { Text(loc($0.name)).tag(Optional($0.id)) }
             }
         }
         .disabled(model.focused == nil)
@@ -176,7 +180,7 @@ struct Panel: View {
     /// Quan sonen diverses sortides, tria quina ajustes.
     private var deviceSwitcher: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Quin dispositiu vols ajustar?").font(.callout.weight(.semibold))
+            Text(tr("Quin dispositiu vols ajustar?")).font(.callout.weight(.semibold))
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible())], spacing: 6) {
                 ForEach(model.adjustable, id: \.uid) { output in
                     let on = output.uid == model.focused?.uid
@@ -187,7 +191,7 @@ struct Panel: View {
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(output.name).font(.callout.weight(on ? .semibold : .regular)).lineLimit(1)
                                 if model.isMain(output) {
-                                    Text("Principal").font(.caption2).foregroundStyle(on ? Color.white.opacity(0.8) : .secondary)
+                                    Text(tr("Principal")).font(.caption2).foregroundStyle(on ? Color.white.opacity(0.8) : .secondary)
                                 }
                             }
                             .foregroundStyle(on ? Color.white : .primary)
@@ -200,7 +204,7 @@ struct Panel: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Ajusta \(output.name)")
+                    .accessibilityLabel(tr("Ajusta \(output.name)"))
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
@@ -217,13 +221,13 @@ struct Panel: View {
 
     private var statusText: String {
         switch model.connection {
-        case .ready: return "A punt"
-        case .connecting: return "Connectant…"
-        case .noResponse: return "No responen"
-        case .bluetoothOff: return "Bluetooth apagat"
-        case .unassigned: return "Sense model triat"
-        case .noBluetooth: return "Falta un permís"
-        case .failed: return "Hi ha un problema amb el so"
+        case .ready: return tr("A punt")
+        case .connecting: return tr("Connectant…")
+        case .noResponse: return tr("No responen")
+        case .bluetoothOff: return tr("Bluetooth apagat")
+        case .unassigned: return tr("Sense model triat")
+        case .noBluetooth: return tr("Falta un permís")
+        case .failed: return tr("Hi ha un problema amb el so")
         }
     }
 
@@ -231,11 +235,11 @@ struct Panel: View {
         card(statusColor) {
             Text(noticeText).font(.callout).fixedSize(horizontal: false, vertical: true)
             switch model.connection {
-            case .noBluetooth: Button("Obre els permisos") { openPrivacy("Privacy_Bluetooth") }
-            case .bluetoothOff: Button("Obre els ajustos de Bluetooth") { open("com.apple.BluetoothSettings") }
-            case .noResponse: Button("Torna-ho a provar") { model.retryLink() }
-            case .failed: Button("Torna-ho a provar") { model.refresh() }
-            case .unassigned: Button("Obre els ajustos de so") { open("com.apple.Sound-Settings.extension") }
+            case .noBluetooth: Button(tr("Obre els permisos")) { openPrivacy("Privacy_Bluetooth") }
+            case .bluetoothOff: Button(tr("Obre els ajustos de Bluetooth")) { open("com.apple.BluetoothSettings") }
+            case .noResponse: Button(tr("Torna-ho a provar")) { model.retryLink() }
+            case .failed: Button(tr("Torna-ho a provar")) { model.refresh() }
+            case .unassigned: Button(tr("Obre els ajustos de so")) { open("com.apple.Sound-Settings.extension") }
             default: EmptyView()
             }
         }
@@ -243,13 +247,13 @@ struct Panel: View {
 
     private func connectError(_ name: String) -> some View {
         card(.red) {
-            Text(model.bluetoothOff ? "El Bluetooth del Mac està apagat: activa'l per connectar \(name)."
-                 : "No s'han pogut connectar «\(name)». Comprova que estiguin encesos, fora de l'estoig, a prop i que no els faci servir un altre aparell (el mòbil, per exemple).")
+            Text(model.bluetoothOff ? tr("El Bluetooth del Mac està apagat: activa'l per connectar \(name).")
+                 : tr("No s'han pogut connectar «\(name)». Comprova que estiguin encesos, fora de l'estoig, a prop i que no els faci servir un altre aparell (el mòbil, per exemple)."))
                 .font(.callout).fixedSize(horizontal: false, vertical: true)
             HStack {
-                if model.bluetoothOff { Button("Obre els ajustos de Bluetooth") { open("com.apple.BluetoothSettings") } }
-                else if let device = model.paired.first(where: { $0.name == name }) { Button("Torna-ho a provar") { model.use(device) } }
-                Button("Tanca") { model.dismissConnectError() }
+                if model.bluetoothOff { Button(tr("Obre els ajustos de Bluetooth")) { open("com.apple.BluetoothSettings") } }
+                else if let device = model.paired.first(where: { $0.name == name }) { Button(tr("Torna-ho a provar")) { model.use(device) } }
+                Button(tr("Tanca")) { model.dismissConnectError() }
             }
             .controlSize(.small)
         }
@@ -258,11 +262,11 @@ struct Panel: View {
     private var noticeText: String {
         switch model.connection {
         case .ready: return ""
-        case .connecting: return "Connectant amb els auriculars per poder canviar el mode de soroll."
-        case .noResponse: return "Els auriculars sonen però no responen al canal de control. Prova de desar-los a l'estoig uns segons i tornar-te'ls a posar, o desconnecta'ls del mòbil si hi estan connectats."
-        case .bluetoothOff: return "El Bluetooth del Mac està apagat: sense Bluetooth no es pot canviar el mode de soroll ni connectar auriculars."
-        case .unassigned: return "Si això són uns auriculars, tria'n el model aquí dalt. Si no, posa'ls com a sortida de so."
-        case .noBluetooth: return "Activa «Routa» a Bluetooth per poder canviar el mode de soroll."
+        case .connecting: return tr("Connectant amb els auriculars per poder canviar el mode de soroll.")
+        case .noResponse: return tr("Els auriculars sonen però no responen al canal de control. Prova de desar-los a l'estoig uns segons i tornar-te'ls a posar, o desconnecta'ls del mòbil si hi estan connectats.")
+        case .bluetoothOff: return tr("El Bluetooth del Mac està apagat: sense Bluetooth no es pot canviar el mode de soroll ni connectar auriculars.")
+        case .unassigned: return tr("Si això són uns auriculars, tria'n el model aquí dalt. Si no, posa'ls com a sortida de so.")
+        case .noBluetooth: return tr("Activa «Routa» a Bluetooth per poder canviar el mode de soroll.")
         case .failed: return model.failure ?? ""
         }
     }
@@ -270,14 +274,14 @@ struct Panel: View {
     /// Mini guia per a models que no són a la llista.
     private var guide: some View {
         card(.accentColor) {
-            Text("Adapta'l als teus auriculars").font(.callout.weight(.semibold))
-            Text("1. Busca el teu model a AutoEq.\n2. Baixa'n el fitxer «ParametricEQ.txt».\n3. Importa'l aquí i retoca les barres al teu gust.")
+            Text(tr("Adapta'l als teus auriculars")).font(.callout.weight(.semibold))
+            Text(tr("1. Busca el teu model a AutoEq.\n2. Baixa'n el fitxer «ParametricEQ.txt».\n3. Importa'l aquí i retoca les barres al teu gust."))
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
-                Button("Obre AutoEq") {
+                Button(tr("Obre AutoEq")) {
                     NSWorkspace.shared.open(URL(string: "https://github.com/jaakkopasanen/AutoEq/tree/master/results")!)
                 }
-                Button("Importa el fitxer…", action: importFile)
+                Button(tr("Importa el fitxer…"), action: importFile)
             }
         }
     }
@@ -292,14 +296,14 @@ struct Panel: View {
     private func importFile() {
         NSApplication.shared.activate(ignoringOtherApps: true)
         let panel = NSOpenPanel()
-        panel.message = "Tria un fitxer ParametricEQ.txt d'AutoEq"
+        panel.message = tr("Tria un fitxer ParametricEQ.txt d'AutoEq")
         panel.allowedContentTypes = [.plainText]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let text = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
         if !model.importCorrection(text) {
             let alert = NSAlert()
-            alert.messageText = "Aquest fitxer no s'ha pogut importar"
-            alert.informativeText = "Ha de ser el «ParametricEQ.txt» d'AutoEq, amb 19 filtres com a màxim."
+            alert.messageText = tr("Aquest fitxer no s'ha pogut importar")
+            alert.informativeText = tr("Ha de ser el «ParametricEQ.txt» d'AutoEq, amb 19 filtres com a màxim.")
             alert.runModal()
         }
     }
@@ -317,7 +321,7 @@ struct Panel: View {
                     Text(detail).font(.callout).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if !controlsNoise {
-                        Text("Si els teus auriculars tenen cancel·lació, activa-la des dels auriculars.")
+                        Text(tr("Si els teus auriculars tenen cancel·lació, activa-la des dels auriculars."))
                             .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -337,34 +341,34 @@ struct Panel: View {
     private var sonyLinked: Bool { model.headphone?.controlsNoise == true && model.linked }
 
     private var title: String {
-        controlsNoise || model.mode != .off ? model.mode.title : "So normal"
+        controlsNoise || model.mode != .off ? model.mode.title : tr("So normal")
     }
 
     private var detail: String {
         if controlsNoise { return model.mode.detail }
         switch model.mode {
-        case .silence: return "Un so suau que tapa el soroll de fora. Si poses música, desapareix."
-        case .music: return "Apuja les parts fluixes de la música perquè no se't coli el soroll."
-        default: return "Sense so suau ni reforç."
+        case .silence: return tr("Un so suau que tapa el soroll de fora. Si poses música, desapareix.")
+        case .music: return tr("Apuja les parts fluixes de la música perquè no se't coli el soroll.")
+        default: return tr("Sense so suau ni reforç.")
         }
     }
 
     private var maskControls: some View {
         Group {
-            Text("Què vols tapar?").font(.callout)
-            Picker("Què vols tapar?", selection: $model.deepMask) {
-                Text("Veus").tag(false)
-                Text("Motors i ventilació").tag(true)
+            Text(tr("Què vols tapar?")).font(.callout)
+            Picker(tr("Què vols tapar?"), selection: $model.deepMask) {
+                Text(tr("Veus")).tag(false)
+                Text(tr("Motors i ventilació")).tag(true)
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            LabeledSlider(low: "Fluix", high: "Fort", label: "Intensitat del so suau",
+            LabeledSlider(low: tr("Fluix"), high: tr("Fort"), label: tr("Intensitat del so suau"),
                           value: $model.maskLevel, range: 0...1, color: model.mode.color)
         }
     }
 
     private var ambientControls: some View {
-        LabeledSlider(low: "Poc", high: "Molt", label: "Quantitat de so ambient",
+        LabeledSlider(low: tr("Poc"), high: tr("Molt"), label: tr("Quantitat de so ambient"),
                       value: Binding(get: { Double(model.ambientLevel) },
                                      set: { model.setAmbientLevel(Int($0.rounded())) }),
                       range: 1...20, color: model.mode.color)
@@ -374,7 +378,7 @@ struct Panel: View {
 
     private var volume: some View {
         VStack(alignment: .leading, spacing: 8) {
-            LabeledSlider(low: "Normal", high: "Màxim", label: "Volum extra",
+            LabeledSlider(low: tr("Normal"), high: tr("Màxim"), label: tr("Volum extra"),
                           value: Binding(get: { model.boost }, set: { model.boost = $0.rounded() }),
                           range: 0...12, color: .orange)
             Text(volumeDetail).font(.callout).foregroundStyle(.secondary)
@@ -385,11 +389,11 @@ struct Panel: View {
     }
 
     private var volumeDetail: String {
-        if model.boost >= 8 { return "Molt fort: fes-lo servir poca estona per protegir l'oïda." }
+        if model.boost >= 8 { return tr("Molt fort: fes-lo servir poca estona per protegir l'oïda.") }
         if model.preamp < -0.05 {
-            return String(format: "També recupera els %.1f dB que abaixa l'equalitzador.", -model.preamp)
+            return String(format: tr("També recupera els %.1f dB que abaixa l'equalitzador."), -model.preamp)
         }
-        return "Més fort que el volum màxim del Mac."
+        return tr("Més fort que el volum màxim del Mac.")
     }
 
     // MARK: Equalitzador
@@ -405,22 +409,22 @@ struct Panel: View {
                     }
                 }
             }
-            Text(presets[model.preset].detail).font(.callout).foregroundStyle(.secondary)
+            Text(loc(presets[model.preset].detail)).font(.callout).foregroundStyle(.secondary)
 
             if model.advancedEQ && model.eqLine {
-                LineEQ(values: $model.fine, names: fineControls.map(\.name), color: Theme.equalizer)
+                LineEQ(values: $model.fine, names: fineControls.map { loc($0.name) }, color: Theme.equalizer)
                     .padding(.vertical, 12).padding(.horizontal, 8)
                     .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
             } else {
             HStack(spacing: 0) {
                 if model.advancedEQ {
                     ForEach(fineControls.indices, id: \.self) { i in
-                        ToneSlider(name: fineControls[i].name, value: $model.fine[i], compact: true, unit: "Hz")
+                        ToneSlider(name: loc(fineControls[i].name), value: $model.fine[i], compact: true, unit: "Hz")
                             .frame(maxWidth: .infinity)
                     }
                 } else {
                     ForEach(toneControls.indices, id: \.self) { i in
-                        ToneSlider(name: toneControls[i].name, value: $model.tones[i])
+                        ToneSlider(name: loc(toneControls[i].name), value: $model.tones[i])
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -431,19 +435,19 @@ struct Panel: View {
             }
 
             HStack {
-                Toggle("Avançat: 10 bandes", isOn: $model.advancedEQ)
+                Toggle(tr("Avançat: 10 bandes"), isOn: $model.advancedEQ)
                     .toggleStyle(.checkbox).font(.caption)
-                    .help("Deu bandes, de 31 Hz a 16 kHz, en lloc de les cinc barres")
+                    .help(tr("Deu bandes, de 31 Hz a 16 kHz, en lloc de les cinc barres"))
                 if model.advancedEQ {
-                    Picker("Vista", selection: $model.eqLine) {
-                        Image(systemName: "slider.vertical.3").help("Barres").tag(false)
-                        Image(systemName: "point.topleft.down.to.point.bottomright.curvepath").help("Línia").tag(true)
+                    Picker(tr("Vista"), selection: $model.eqLine) {
+                        Image(systemName: "slider.vertical.3").help(tr("Barres")).tag(false)
+                        Image(systemName: "point.topleft.down.to.point.bottomright.curvepath").help(tr("Línia")).tag(true)
                     }
                     .pickerStyle(.segmented).labelsHidden().fixedSize().controlSize(.small)
-                    .accessibilityLabel("Vista de l'equalitzador: barres o línia")
+                    .accessibilityLabel(tr("Vista de l'equalitzador: barres o línia"))
                 }
                 Spacer()
-                Button("Restableix") { if model.advancedEQ { model.fine = Model.flatFine } else { model.tones = Model.flat } }
+                Button(tr("Restableix")) { if model.advancedEQ { model.fine = Model.flatFine } else { model.tones = Model.flat } }
                     .controlSize(.small)
                     .disabled((model.advancedEQ ? model.fine : model.tones).allSatisfy { $0 == 0 })
             }
@@ -457,43 +461,43 @@ struct Panel: View {
     private var improvementsSummary: String {
         let on = [model.leveling, model.nightMode, model.crossfeed, model.hearingOn && model.hearing != nil,
                   model.autoStyles, model.networkModes].filter { $0 }.count
-        return on == 0 ? "Cap" : on == 1 ? "1 activa" : "\(on) actives"
+        return on == 0 ? tr("Cap") : on == 1 ? tr("1 activa") : tr("\(on) actives")
     }
 
     private var improvements: some View {
         VStack(alignment: .leading, spacing: 10) {
             profilesRow
             Divider()
-            setting("Volum igualat", "Que cap vídeo, anunci ni cançó soni molt més fort que la resta.",
+            setting(tr("Volum igualat"), tr("Que cap vídeo, anunci ni cançó soni molt més fort que la resta."),
                     model.leveling) { model.leveling = $0 }
-            setting("Mode nit", "Menys greus i explosions, i diàlegs més clars. Iguala el volum.",
+            setting(tr("Mode nit"), tr("Menys greus i explosions, i diàlegs més clars. Iguala el volum."),
                     model.nightMode) { model.nightMode = $0 }
-            if model.headphone?.isSpeaker != true { setting("So més natural", "Barreja una mica els dos canals, com si escoltessis uns altaveus. Cansa menys.",
+            if model.headphone?.isSpeaker != true { setting(tr("So més natural"), tr("Barreja una mica els dos canals, com si escoltessis uns altaveus. Cansa menys."),
                     model.crossfeed) { model.crossfeed = $0 } }
             Divider()
             if let step = model.testStep {
                 hearingTest(step)
             } else {
-                setting("Ajust a la teva oïda", model.hearing == nil ? "Fes la prova per crear-lo: dura uns dos minuts."
-                        : "Apuja el que et costa més de sentir.", model.hearing == nil ? nil : model.hearingOn) {
+                setting(tr("Ajust a la teva oïda"), model.hearing == nil ? tr("Fes la prova per crear-lo: dura uns dos minuts.")
+                        : tr("Apuja el que et costa més de sentir."), model.hearing == nil ? nil : model.hearingOn) {
                     model.hearingOn = $0
                 }
-                Button(model.hearing == nil ? "Fes la prova d'oïda" : "Torna a fer la prova") { model.startHearingTest() }
+                Button(model.hearing == nil ? tr("Fes la prova d'oïda") : tr("Torna a fer la prova")) { model.startHearingTest() }
                     .controlSize(.small)
             }
             Divider()
-            setting("Estil segons l'app", "Les trucades i els pòdcasts amb veu clara, i la música i el vídeo com vulguis.",
+            setting(tr("Estil segons l'app"), tr("Les trucades i els pòdcasts amb veu clara, i la música i el vídeo com vulguis."),
                     model.autoStyles) { model.autoStyles = $0 }
-            setting("Mode de soroll segons on siguis", "Cada xarxa Wi-Fi que afegeixis, amb el seu mode.",
+            setting(tr("Mode de soroll segons on siguis"), tr("Cada xarxa Wi-Fi que afegeixis, amb el seu mode."),
                     model.networkModes) { model.networkModes = $0 }
             Divider()
             // Un botó normal (text blanc o negre), que es llegeix millor que un enllaç blau sobre fons fosc.
             Button { model.tab = .advanced } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "gearshape").foregroundStyle(.secondary)
-                    Text("Més opcions").font(.callout.weight(.medium))
+                    Text(tr("Més opcions")).font(.callout.weight(.medium))
                     Spacer()
-                    Text("Configuració avançada").font(.caption).foregroundStyle(.secondary)
+                    Text(tr("Configuració avançada")).font(.caption).foregroundStyle(.secondary)
                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 }
                 .padding(.horizontal, 10).padding(.vertical, 8)
@@ -501,14 +505,14 @@ struct Panel: View {
                 .contentShape(RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Més opcions a Configuració avançada")
+            .accessibilityLabel(tr("Més opcions a Configuració avançada"))
         }
     }
 
     /// Perfils: tots els ajustos d'un clic. Una fila que es desplaça si n'hi ha molts.
     private var profilesRow: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Perfils").font(.callout)
+            Text(tr("Perfils")).font(.callout)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(model.profiles) { profile in
@@ -522,14 +526,14 @@ struct Panel: View {
                                 .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
-                        .help("Mode, estil, volum extra i millores d'un clic")
+                        .help(tr("Mode, estil, volum extra i millores d'un clic"))
                         .contextMenu {
-                            Button("Desa-hi el que tens ara") { model.saveProfile(profile.name) }
-                            Button("Esborra «\(profile.name)»", role: .destructive) { model.deleteProfile(profile) }
+                            Button(tr("Desa-hi el que tens ara")) { model.saveProfile(profile.name) }
+                            Button(tr("Esborra «\(profile.name)»"), role: .destructive) { model.deleteProfile(profile) }
                         }
                     }
                     Button { askProfileName() } label: {
-                        Label(model.profiles.isEmpty ? "Desa el que tens ara" : "Desa", systemImage: "plus")
+                        Label(model.profiles.isEmpty ? tr("Desa el que tens ara") : tr("Desa"), systemImage: "plus")
                             .font(.callout).padding(.horizontal, 10).padding(.vertical, 5)
                             .overlay(Capsule().strokeBorder(Color.primary.opacity(0.2), style: StrokeStyle(lineWidth: 1, dash: [3])))
                             .contentShape(Capsule())
@@ -538,7 +542,7 @@ struct Panel: View {
                 }
             }
             if model.profiles.isEmpty {
-                Text("Desa el mode, l'estil i les millores amb un nom (per exemple «Estudiar») per tornar-hi d'un clic.")
+                Text(tr("Desa el mode, l'estil i les millores amb un nom (per exemple «Estudiar») per tornar-hi d'un clic."))
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -547,44 +551,44 @@ struct Panel: View {
     private func askProfileName() {
         NSApplication.shared.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "Nom del perfil"
-        alert.informativeText = "Es desaran el mode de soroll, l'estil, el volum extra i les millores que tens ara."
+        alert.messageText = tr("Nom del perfil")
+        alert.informativeText = tr("Es desaran el mode de soroll, l'estil, el volum extra i les millores que tens ara.")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 220, height: 24))
-        field.placeholderString = "Estudiar"
+        field.placeholderString = tr("Estudiar")
         alert.accessoryView = field
-        alert.addButton(withTitle: "Desa")
-        alert.addButton(withTitle: "Cancel·la")
+        alert.addButton(withTitle: tr("Desa"))
+        alert.addButton(withTitle: tr("Cancel·la"))
         alert.window.initialFirstResponder = field
         if alert.runModal() == .alertFirstButtonReturn { model.saveProfile(field.stringValue) }
     }
 
     private func hearingTest(_ step: Int) -> some View {
         card(.indigo) {
-            Text("Prova d'oïda · \(step + 1) de \(hearingFrequencies.count)").font(.callout.weight(.semibold))
-            Text("Posa't en un lloc tranquil. Sentiràs un to intermitent de \(frequencyName(hearingFrequencies[step])): mou la barra fins que gairebé no el sentis.")
+            Text(tr("Prova d'oïda · \(step + 1) de \(hearingFrequencies.count)")).font(.callout.weight(.semibold))
+            Text(tr("Posa't en un lloc tranquil. Sentiràs un to intermitent de \(frequencyName(hearingFrequencies[step])): mou la barra fins que gairebé no el sentis."))
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            LabeledSlider(low: "No el sento", high: "Fort", label: "Volum del to",
+            LabeledSlider(low: tr("No el sento"), high: tr("Fort"), label: tr("Volum del to"),
                           value: $model.testLevel, range: -90...(-20), color: .indigo)
             HStack {
-                Button("Cancel·la") { model.cancelHearingTest() }
+                Button(tr("Cancel·la")) { model.cancelHearingTest() }
                 Spacer()
-                Button(step + 1 == hearingFrequencies.count ? "Acaba" : "Següent") { model.nextHearingStep() }
+                Button(step + 1 == hearingFrequencies.count ? tr("Acaba") : tr("Següent")) { model.nextHearingStep() }
                     .keyboardShortcut(.defaultAction)
             }
         }
     }
 
     private func frequencyName(_ frequency: Double) -> String {
-        frequency < 1000 ? "\(Int(frequency)) Hz" : "\(Int(frequency / 1000)) kHz"
+        frequency < 1000 ? tr("\(Int(frequency)) Hz") : tr("\(Int(frequency / 1000)) kHz")
     }
 
     // MARK: Pestanya Apps i sortides
 
     @ViewBuilder private var mixTab: some View {
         if model.connection == .failed { notice }
-        Fold(title: "Apps", icon: "app.badge", summary: model.apps.isEmpty ? "Cap" : "\(model.apps.count)",
+        Fold(title: tr("Apps"), icon: "app.badge", summary: model.apps.isEmpty ? tr("Cap") : tr("\(model.apps.count)"),
              expanded: fold("apps")) { apps }
-        Fold(title: "Sortides", icon: "hifispeaker.2", summary: activeOutputs, expanded: fold("outputs")) { outputs }
+        Fold(title: tr("Sortides"), icon: "hifispeaker.2", summary: activeOutputs, expanded: fold("outputs")) { outputs }
             .onAppear { model.updateApps(); model.updatePaired() }
             .onReceive(Timer.publish(every: 3, on: .main, in: .common).autoconnect()) { _ in
                 model.updateApps(); model.updatePaired()
@@ -593,17 +597,17 @@ struct Panel: View {
 
     private var activeOutputs: String {
         let count = model.outputs.filter(model.isActive).count
-        return count == 1 ? "1 activa" : "\(count) actives"
+        return count == 1 ? tr("1 activa") : tr("\(count) actives")
     }
 
     private var apps: some View {
         VStack(alignment: .leading, spacing: 8) {
             if model.apps.isEmpty {
-                Text("Cap aplicació no està fent servir el so. Reprodueix alguna cosa i apareixerà aquí.")
+                Text(tr("Cap aplicació no està fent servir el so. Reprodueix alguna cosa i apareixerà aquí."))
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             ForEach(model.apps) { AppRow(model: model, app: $0, expanded: fold("app." + $0.id)) }
-            Text("Toca una app per canviar-ne l'estil i on sona. Un navegador compta com una sola app: per separar pestanyes hi ha l'extensió de Chrome.")
+            Text(tr("Toca una app per canviar-ne l'estil i on sona. Un navegador compta com una sola app: per separar pestanyes hi ha l'extensió de Chrome."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -611,16 +615,16 @@ struct Panel: View {
     private var outputs: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                ShareChoice(title: "El mateix a totes", detail: "Totes sonen igual", icon: "square.stack.3d.up.fill",
+                ShareChoice(title: tr("El mateix a totes"), detail: tr("Totes sonen igual"), icon: "square.stack.3d.up.fill",
                             on: model.sameEverywhere) { model.sameEverywhere = true }
-                ShareChoice(title: "Tria per a cadascuna", detail: "Apps separades", icon: "square.split.2x1.fill",
+                ShareChoice(title: tr("Tria per a cadascuna"), detail: tr("Apps separades"), icon: "square.split.2x1.fill",
                             on: !model.sameEverywhere) { model.sameEverywhere = false }
             }
             ForEach(model.outputs.sorted { model.isMain($0) && !model.isMain($1) }, id: \.uid) {
                 OutputRow(model: model, output: $0, expanded: fold("out." + $0.uid))
             }
-            Text(model.sameEverywhere ? "Activa l'interruptor de cada sortida on vulguis sentir el so."
-                 : "Marca, a cada sortida activa, quines apps hi sonen.")
+            Text(model.sameEverywhere ? tr("Activa l'interruptor de cada sortida on vulguis sentir el so.")
+                 : tr("Marca, a cada sortida activa, quines apps hi sonen."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if model.adjustable.count > 1 { sync }
             Divider().padding(.vertical, 2)
@@ -633,13 +637,13 @@ struct Panel: View {
     private var sync: some View {
         card(.teal) {
             HStack {
-                Label("Que sonin alhora", systemImage: "metronome").font(.callout.weight(.semibold))
+                Label(tr("Que sonin alhora"), systemImage: "metronome").font(.callout.weight(.semibold))
                 Spacer()
-                Toggle("Prova amb tics", isOn: $model.syncTest).toggleStyle(.button).controlSize(.small)
+                Toggle(tr("Prova amb tics"), isOn: $model.syncTest).toggleStyle(.button).controlSize(.small)
             }
             Text(model.syncTest
-                 ? "Sona un tic cada segon a tots. Si en un dispositiu arriba abans, mou-lo cap a «Més tard» fins que se sentin com un de sol."
-                 : "Ja es compensa sol el retard que declara cada dispositiu. Si encara se senten desfasats, fes la prova amb tics.")
+                 ? tr("Sona un tic cada segon a tots. Si en un dispositiu arriba abans, mou-lo cap a «Més tard» fins que se sentin com un de sol.")
+                 : tr("Ja es compensa sol el retard que declara cada dispositiu. Si encara se senten desfasats, fes la prova amb tics."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             ForEach(model.adjustable, id: \.uid) { output in
                 let offset = model.syncOffset(output)
@@ -647,22 +651,22 @@ struct Panel: View {
                     HStack {
                         Text(output.name).font(.caption.weight(.medium)).lineLimit(1)
                         Spacer()
-                        Text(offset == 0 ? "Automàtic" : String(format: "%+.0f ms", offset * 1000))
+                        Text(offset == 0 ? tr("Automàtic") : String(format: "%+.0f ms", offset * 1000))
                             .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                     }
                     HStack(spacing: 6) {
-                        Text("Abans").font(.caption2).foregroundStyle(.secondary)
+                        Text(tr("Abans")).font(.caption2).foregroundStyle(.secondary)
                         Slider(value: Binding(get: { offset * 1000 },
                                               set: { model.setSyncOffset(($0 / 5).rounded() * 5 / 1000, output) }),
                                in: -300...300)
-                            .accessibilityLabel("Retard de \(output.name)")
-                            .accessibilityValue(String(format: "%.0f mil·lisegons", offset * 1000))
-                        Text("Més tard").font(.caption2).foregroundStyle(.secondary)
+                            .accessibilityLabel(tr("Retard de \(output.name)"))
+                            .accessibilityValue(String(format: tr("%.0f mil·lisegons"), offset * 1000))
+                        Text(tr("Més tard")).font(.caption2).foregroundStyle(.secondary)
                     }
                 }
             }
             if model.adjustable.contains(where: { model.syncOffset($0) != 0 }) {
-                Button("Torna a l'automàtic") { model.adjustable.forEach { model.setSyncOffset(0, $0) } }
+                Button(tr("Torna a l'automàtic")) { model.adjustable.forEach { model.setSyncOffset(0, $0) } }
                     .buttonStyle(.link).font(.caption)
             }
         }
@@ -671,11 +675,11 @@ struct Panel: View {
     private var bluetooth: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label("Connecta més auriculars Bluetooth", systemImage: "dot.radiowaves.left.and.right")
+                Label(tr("Connecta més auriculars Bluetooth"), systemImage: "dot.radiowaves.left.and.right")
                     .font(.callout.weight(.semibold))
                 Spacer()
                 if model.paired.count > 1 {
-                    Button("Connecta'ls tots") { model.paired.forEach(model.share) }
+                    Button(tr("Connecta'ls tots")) { model.paired.forEach(model.share) }
                         .controlSize(.small)
                         .disabled(model.paired.allSatisfy(model.isConnecting))
                 }
@@ -688,25 +692,25 @@ struct Panel: View {
                     Spacer()
                     if model.isConnecting(device) {
                         ProgressView().controlSize(.small)
-                        Text("Connectant…").font(.caption).foregroundStyle(.secondary)
+                        Text(tr("Connectant…")).font(.caption).foregroundStyle(.secondary)
                     } else {
-                        Button("Connecta") { model.share(with: device) }.controlSize(.small)
+                        Button(tr("Connecta")) { model.share(with: device) }.controlSize(.small)
                     }
                 }
                 .padding(8)
                 .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 10))
             }
             if model.paired.isEmpty {
-                Text("Ara no hi ha cap altre auricular enllaçat i desconnectat. Per afegir-ne de nous, enllaça'ls primer a Ajustos del Sistema › Bluetooth.")
+                Text(tr("Ara no hi ha cap altre auricular enllaçat i desconnectat. Per afegir-ne de nous, enllaça'ls primer a Ajustos del Sistema › Bluetooth."))
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                Button("Obre els ajustos de Bluetooth") { open("com.apple.BluetoothSettings") }.controlSize(.small)
+                Button(tr("Obre els ajustos de Bluetooth")) { open("com.apple.BluetoothSettings") }.controlSize(.small)
             }
             if let name = model.connectFailed {
-                Text(model.bluetoothOff ? "El Bluetooth del Mac està apagat: activa'l per connectar \(name)."
-                     : "No s'ha pogut connectar \(name). Comprova que estigui encès, fora de l'estoig, a prop i que no l'estigui fent servir un altre aparell (el mòbil, per exemple).")
+                Text(model.bluetoothOff ? tr("El Bluetooth del Mac està apagat: activa'l per connectar \(name).")
+                     : tr("No s'ha pogut connectar \(name). Comprova que estigui encès, fora de l'estoig, a prop i que no l'estigui fent servir un altre aparell (el mòbil, per exemple)."))
                     .font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
             }
-            Text("Sí, en pots connectar diversos alhora: cadascun apareix a dalt com una sortida, ja activada i amb la seva correcció. Amb tres o més, el Bluetooth del Mac pot fer petits talls.")
+            Text(tr("Sí, en pots connectar diversos alhora: cadascun apareix a dalt com una sortida, ja activada i amb la seva correcció. Amb tres o més, el Bluetooth del Mac pot fer petits talls."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -715,12 +719,12 @@ struct Panel: View {
 
     private var advanced: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Configuració avançada").font(.headline)
+            Text(tr("Configuració avançada")).font(.headline)
             if sonyLinked { batteryRow }
             if model.hasExtras && model.linked {
                 if !model.tapsOn { touches }
             } else if !model.hasExtras {
-                Text("Amb aquests auriculars no es pot canviar el sensor ni distingir l'esquerre del dret. Sí que pots triar què fan 1, 2 i 3 tocs (o pressions).")
+                Text(tr("Amb aquests auriculars no es pot canviar el sensor ni distingir l'esquerre del dret. Sí que pots triar què fan 1, 2 i 3 tocs (o pressions)."))
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             tapChoices
@@ -735,11 +739,11 @@ struct Panel: View {
     private var batteryRow: some View {
         HStack(spacing: 16) {
             if let single = model.options.singleBattery, model.options.battery == nil {
-                battery("Bateria", single)
+                battery(tr("Bateria"), single)
             } else {
-                battery("Esquerre", model.options.battery?.left)
-                battery("Dret", model.options.battery?.right)
-                battery("Estoig", model.options.caseBattery)
+                battery(tr("Esquerre"), model.options.battery?.left)
+                battery(tr("Dret"), model.options.battery?.right)
+                battery(tr("Estoig"), model.options.caseBattery)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -757,19 +761,19 @@ struct Panel: View {
     private var touches: some View {
         let options = model.options
         return card(.blue) {
-            Text("Què fa cada costat").font(.callout.weight(.semibold))
+            Text(tr("Què fa cada costat")).font(.callout.weight(.semibold))
             if let left = options.left, let right = options.right {
-                touchPicker("Auricular esquerre", left, volume: "Abaixa el volum") { model.setTouch(left: $0, right: right) }
+                touchPicker(tr("Auricular esquerre"), left, volume: tr("Abaixa el volum")) { model.setTouch(left: $0, right: right) }
                 Divider()
-                touchPicker("Auricular dret", right, volume: "Apuja el volum") { model.setTouch(left: left, right: $0) }
+                touchPicker(tr("Auricular dret"), right, volume: tr("Apuja el volum")) { model.setTouch(left: left, right: $0) }
                 if left == .noise || right == .noise, let cycle = options.cycle {
                     Divider()
-                    Picker("Un toc alterna", selection: Binding(get: { cycle }, set: { model.setCycle($0) })) {
+                    Picker(tr("Un toc alterna"), selection: Binding(get: { cycle }, set: { model.setCycle($0) })) {
                         ForEach(Headphones.Cycle.allCases) { Text(cycleName($0)).tag($0) }
                     }
                 }
             } else {
-                Text("Llegint els ajustos…").font(.callout).foregroundStyle(.secondary)
+                Text(tr("Llegint els ajustos…")).font(.callout).foregroundStyle(.secondary)
             }
         }
     }
@@ -778,7 +782,7 @@ struct Panel: View {
     /// i l'altre de soroll (l'app compta els canvis de mode); amb la resta, no se sap quin costat ha estat.
     private var tapChoices: some View {
         card(.purple) {
-            setting("Tria què fan els tocs", "Mentre és actiu, el Centre de control mostra Routa i les tecles de música controlen Spotify o Música.",
+            setting(tr("Tria què fan els tocs"), tr("Mentre és actiu, el Centre de control mostra Routa i les tecles de música controlen Spotify o Música."),
                     model.tapsOn) { model.tapsOn = $0 }
             if model.tapsOn {
                 if let music = model.musicSide, let noise = model.noiseSide {
@@ -786,11 +790,11 @@ struct Panel: View {
                         Divider()
                         tapSide(side, music: side == music)
                         if side == noise {
-                            Text("Cada toc fa sonar l'avís de mode dels auriculars; l'app hi torna a posar el mode que tenies i fa l'acció que has triat.")
+                            Text(tr("Cada toc fa sonar l'avís de mode dels auriculars; l'app hi torna a posar el mode que tenies i fa l'acció que has triat."))
                                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    Button { model.swapSides() } label: { Label("Posa la música a l'altre costat", systemImage: "arrow.left.arrow.right") }
+                    Button { model.swapSides() } label: { Label(tr("Posa la música a l'altre costat"), systemImage: "arrow.left.arrow.right") }
                         .controlSize(.small)
                 } else if model.hasExtras {
                     // Encara no estan connectats: els costats de sempre (esquerre soroll, dret música).
@@ -798,34 +802,34 @@ struct Panel: View {
                         Divider()
                         tapSide(side, music: side == .right)
                     }
-                    Text(model.linked ? "Preparant els costats…" : "Quan es connectin, l'app hi posarà aquests costats.")
+                    Text(model.linked ? tr("Preparant els costats…") : tr("Quan es connectin, l'app hi posarà aquests costats."))
                         .font(.caption).foregroundStyle(.secondary)
                 } else {
                     ForEach(TapControl.Side.allCases, id: \.self) { side in
                         Divider()
                         tapSide(side, music: true, shared: true)
                     }
-                    Text("Aquests auriculars envien el mateix des dels dos costats: el que triïs per a un s'aplica també a l'altre.")
+                    Text(tr("Aquests auriculars envien el mateix des dels dos costats: el que triïs per a un s'aplica també a l'altre."))
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 if model.tapAction(.init(side: model.musicSide ?? .right, count: 1)) != .playPause,
                    model.options.pauseWhenRemoved == true {
                     Divider()
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("1 toc arriba igual que la pausa del sensor: si no la desactives, treure't els auriculars també farà aquesta acció.")
+                        Text(tr("1 toc arriba igual que la pausa del sensor: si no la desactives, treure't els auriculars també farà aquesta acció."))
                             .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                        Button("Desactiva la pausa en treure-te'ls") { model.setPauseWhenRemoved(false) }.controlSize(.small)
+                        Button(tr("Desactiva la pausa en treure-te'ls")) { model.setPauseWhenRemoved(false) }.controlSize(.small)
                     }
                 }
                 Divider()
-                Text("Les accions de cançó funcionen amb Spotify i Música; la primera vegada macOS et demanarà permís. Amb 4 tocs o més, els auriculars canvien el volum pel seu compte.")
+                Text(tr("Les accions de cançó funcionen amb Spotify i Música; la primera vegada macOS et demanarà permís. Amb 4 tocs o més, els auriculars canvien el volum pel seu compte."))
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 if let tap = model.lastTap {
-                    Label("Darrer toc: \(tap.gesture.name) → \(tap.action.name) (\(tap.at.formatted(date: .omitted, time: .standard)))",
+                    Label(tr("Darrer toc: \(tap.gesture.name) → \(tap.action.name) (\(tap.at.formatted(date: .omitted, time: .standard)))"),
                           systemImage: "hand.tap")
                         .font(.caption)
                 } else {
-                    Label("Fes un toc per comprovar que arriba.", systemImage: "hand.tap").font(.caption).foregroundStyle(.secondary)
+                    Label(tr("Fes un toc per comprovar que arriba."), systemImage: "hand.tap").font(.caption).foregroundStyle(.secondary)
                 }
             }
         }
@@ -834,11 +838,11 @@ struct Panel: View {
     /// Estil segons el tipus d'app i mode de soroll segons la xarxa.
     private var automatic: some View {
         card(.green) {
-            Text("Automàtic").font(.callout.weight(.semibold))
-            Text("S'activen a So › Millores.").font(.caption).foregroundStyle(.secondary)
+            Text(tr("Automàtic")).font(.callout.weight(.semibold))
+            Text(tr("S'activen a So › Millores.")).font(.caption).foregroundStyle(.secondary)
             Divider()
-            Text("Estil segons l'app\(model.autoStyles ? "" : " (apagat)")").font(.callout)
-            Text("Cada tipus d'app sona amb el seu estil. Si a «Apps» li tries un altre estil, mana el teu.")
+            Text(model.autoStyles ? tr("Estil segons l'app") : tr("Estil segons l'app (apagat)")).font(.callout)
+            Text(tr("Cada tipus d'app sona amb el seu estil. Si a «Apps» li tries un altre estil, mana el teu."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             do {
                 Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
@@ -849,7 +853,7 @@ struct Panel: View {
                                 Text(kind.examples).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                             }
                             Picker(kind.name, selection: Binding(get: { model.kindStyle(kind) }, set: { model.setKindStyle($0, kind) })) {
-                                ForEach(appStyles.indices, id: \.self) { Text(appStyles[$0].name).tag($0) }
+                                ForEach(appStyles.indices, id: \.self) { Text(loc(appStyles[$0].name)).tag($0) }
                             }
                             .labelsHidden().fixedSize()
                         }
@@ -858,36 +862,36 @@ struct Panel: View {
                 .font(.callout)
             }
             Divider()
-            Text("Mode de soroll segons on siguis\(model.networkModes ? "" : " (apagat)")").font(.callout)
-            Text("En arribar a una xarxa Wi-Fi que hagis afegit, posa el mode que hi has triat. Després el pots canviar igualment.")
+            Text(model.networkModes ? tr("Mode de soroll segons on siguis") : tr("Mode de soroll segons on siguis (apagat)")).font(.callout)
+            Text(tr("En arribar a una xarxa Wi-Fi que hagis afegit, posa el mode que hi has triat. Després el pots canviar igualment."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             do {
                 ForEach(model.networkRules) { rule in
                     HStack(spacing: 8) {
-                        TextField("Nom", text: Binding(get: { rule.name }, set: { name in
+                        TextField(tr("Nom"), text: Binding(get: { rule.name }, set: { name in
                             if let i = model.networkRules.firstIndex(where: { $0.id == rule.id }) { model.networkRules[i].name = name }
                         }))
                         .textFieldStyle(.roundedBorder).frame(maxWidth: 130)
                         if rule.id == model.network {
-                            Text("ara").font(.caption2.weight(.medium)).padding(.horizontal, 5).padding(.vertical, 1)
+                            Text(tr("ara")).font(.caption2.weight(.medium)).padding(.horizontal, 5).padding(.vertical, 1)
                                 .background(Capsule().fill(Color.green.opacity(0.25)))
                         }
                         Spacer(minLength: 0)
-                        Picker("Mode a \(rule.name)", selection: Binding(get: { Mode(rawValue: rule.mode) ?? .off }, set: { mode in
+                        Picker(tr("Mode a \(rule.name)"), selection: Binding(get: { Mode(rawValue: rule.mode) ?? .off }, set: { mode in
                             if let i = model.networkRules.firstIndex(where: { $0.id == rule.id }) { model.networkRules[i].mode = mode.rawValue }
                         })) {
                             ForEach(Mode.allCases) { Text($0.name).tag($0) }
                         }
                         .labelsHidden().fixedSize()
                         Button { model.networkRules.removeAll { $0.id == rule.id } } label: { Image(systemName: "minus.circle") }
-                            .buttonStyle(.borderless).accessibilityLabel("Treu \(rule.name)")
+                            .buttonStyle(.borderless).accessibilityLabel(tr("Treu \(rule.name)"))
                     }
                     .font(.callout)
                 }
                 if model.network == nil {
-                    Text("Ara no estàs connectat a cap xarxa.").font(.caption).foregroundStyle(.secondary)
+                    Text(tr("Ara no estàs connectat a cap xarxa.")).font(.caption).foregroundStyle(.secondary)
                 } else if model.currentRule == nil {
-                    Button { model.addCurrentNetwork() } label: { Label("Afegeix la xarxa on ets ara", systemImage: "plus") }
+                    Button { model.addCurrentNetwork() } label: { Label(tr("Afegeix la xarxa on ets ara"), systemImage: "plus") }
                         .controlSize(.small)
                 }
             }
@@ -897,7 +901,15 @@ struct Panel: View {
     /// Colors de cada mode i de l'equalitzador.
     private var customization: some View {
         card(.pink) {
-            Text("Personalització").font(.callout.weight(.semibold))
+            Text(tr("Personalització")).font(.callout.weight(.semibold))
+            HStack {
+                Text(tr("Idioma")).font(.callout).frame(width: 96, alignment: .leading)
+                Picker(tr("Idioma"), selection: $model.language) {
+                    ForEach(Language.allCases) { Text($0.name).tag($0) }
+                }
+                .labelsHidden().fixedSize()
+                Spacer()
+            }
             ForEach(Theme.Item.allCases) { item in
                 HStack(spacing: 8) {
                     Text(item.name).font(.callout).frame(width: 96, alignment: .leading)
@@ -912,22 +924,22 @@ struct Panel: View {
                                     .contentShape(Circle())
                             }
                             .buttonStyle(.plain)
-                            .help(swatch.name)
-                            .accessibilityLabel("\(item.name): \(swatch.name)")
+                            .help(loc(swatch.name))
+                            .accessibilityLabel(tr("\(item.name): \(swatch.name)"))
                             .accessibilityAddTraits(selected ? .isSelected : [])
                         }
                     }
                 }
             }
             if Theme.changed {
-                Button("Torna als colors de sempre") { model.resetColors() }.controlSize(.small)
+                Button(tr("Torna als colors de sempre")) { model.resetColors() }.controlSize(.small)
             }
         }
     }
 
     private var shortcuts: some View {
         card(.orange) {
-            setting("Dreceres de teclat", "Funcionen des de qualsevol app, sense obrir el panell.",
+            setting(tr("Dreceres de teclat"), tr("Funcionen des de qualsevol app, sense obrir el panell."),
                     model.hotKeysOn) { model.hotKeysOn = $0 }
             if model.hotKeysOn {
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 5) {
@@ -938,10 +950,10 @@ struct Panel: View {
                         }
                     }
                 }
-                Text("Clica una drecera i prem la combinació nova (amb ⌘, ⌃ o ⌥). Esc ho cancel·la.")
+                Text(tr("Clica una drecera i prem la combinació nova (amb ⌘, ⌃ o ⌥). Esc ho cancel·la."))
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 if model.shortcutsChanged {
-                    Button("Torna a les de sempre") { model.resetShortcuts() }.controlSize(.small)
+                    Button(tr("Torna a les de sempre")) { model.resetShortcuts() }.controlSize(.small)
                 }
             }
         }
@@ -951,9 +963,9 @@ struct Panel: View {
     private func tapSide(_ side: TapControl.Side, music: Bool, shared: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Text("Auricular \(side.name.lowercased())").font(.callout.weight(.semibold))
+                Text(tr("Auricular \(side.name.lowercased())")).font(.callout.weight(.semibold))
                 if !shared {
-                    Text(music ? "música" : "soroll").font(.caption2.weight(.medium))
+                    Text(music ? tr("música") : "soroll").font(.caption2.weight(.medium))
                         .padding(.horizontal, 6).padding(.vertical, 1)
                         .background(Capsule().fill((music ? Color.purple : Color.teal).opacity(0.18)))
                 }
@@ -962,8 +974,8 @@ struct Panel: View {
                 ForEach(1...3, id: \.self) { count in
                     let gesture = TapControl.Gesture(side: shared ? .right : side, count: count)
                     GridRow {
-                        Text(count == 1 ? "1 toc" : "\(count) tocs").foregroundStyle(.secondary)
-                        Picker("\(side.name), \(count) tocs", selection: Binding(get: { model.tapAction(gesture) }, set: { action in
+                        Text(count == 1 ? tr("1 toc") : tr("\(count) tocs")).foregroundStyle(.secondary)
+                        Picker(tr("\(side.name), \(count) tocs"), selection: Binding(get: { model.tapAction(gesture) }, set: { action in
                             if shared {
                                 TapControl.Side.allCases.forEach { model.setTapAction(.init(side: $0, count: count), action) }
                             } else {
@@ -984,9 +996,9 @@ struct Panel: View {
                              _ set: @escaping (Headphones.Touch) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Picker(title, selection: Binding(get: { value }, set: set)) {
-                Text("Reproducció").tag(Headphones.Touch.playback)
-                Text("Mode de soroll").tag(Headphones.Touch.noise)
-                Text("Res").tag(Headphones.Touch.nothing)
+                Text(tr("Reproducció")).tag(Headphones.Touch.playback)
+                Text(tr("Mode de soroll")).tag(Headphones.Touch.noise)
+                Text(tr("Res")).tag(Headphones.Touch.nothing)
             }
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 2) {
                 ForEach(gestures(value, volume), id: \.0) { gesture, action in
@@ -1002,41 +1014,41 @@ struct Panel: View {
 
     private func gestures(_ touch: Headphones.Touch, _ volume: String) -> [(String, String)] {
         switch touch {
-        case .playback: return [("1 toc", "Pausa o reprèn"), ("2 tocs", "Cançó següent"), ("3 tocs", "Cançó anterior"),
-                                ("4 tocs o més", volume), ("Mantenir", "Assistent de veu")]
-        case .noise: return [("1 toc", "Canvia el mode de soroll"), ("4 tocs o més", volume),
-                             ("Mantenir", "Sents l'entorn mentre hi tens el dit")]
-        case .nothing: return [("Tocs", "No fan res")]
+        case .playback: return [(tr("1 toc"), tr("Pausa o reprèn")), (tr("2 tocs"), tr("Cançó següent")), (tr("3 tocs"), tr("Cançó anterior")),
+                                (tr("4 tocs o més"), volume), (tr("Mantenir"), tr("Assistent de veu"))]
+        case .noise: return [(tr("1 toc"), tr("Canvia el mode de soroll")), (tr("4 tocs o més"), volume),
+                             (tr("Mantenir"), tr("Sents l'entorn mentre hi tens el dit"))]
+        case .nothing: return [(tr("Tocs"), tr("No fan res"))]
         }
     }
 
     private func cycleName(_ cycle: Headphones.Cycle) -> String {
         switch cycle {
-        case .cancellingAmbientOff: return "Els tres modes"
-        case .cancellingAmbient: return "Cancel·lació i ambient"
-        case .cancellingOff: return "Cancel·lació i apagat"
-        case .ambientOff: return "Ambient i apagat"
+        case .cancellingAmbientOff: return tr("Els tres modes")
+        case .cancellingAmbient: return tr("Cancel·lació i ambient")
+        case .cancellingOff: return tr("Cancel·lació i apagat")
+        case .ambientOff: return tr("Ambient i apagat")
         }
     }
 
     private var sensor: some View {
         card(.teal) {
-            Text("Sensor i comportament").font(.callout.weight(.semibold))
+            Text(tr("Sensor i comportament")).font(.callout.weight(.semibold))
             if model.hasExtras && model.linked {
-                setting("Pausa quan te'ls treus", "I continua quan te'ls tornes a posar.",
+                setting(tr("Pausa quan te'ls treus"), tr("I continua quan te'ls tornes a posar."),
                         model.options.pauseWhenRemoved, model.setPauseWhenRemoved)
-                setting("Apaga'ls si no els portes", "Estalvia bateria si te'ls deixes fora de l'estoig.",
+                setting(tr("Apaga'ls si no els portes"), tr("Estalvia bateria si te'ls deixes fora de l'estoig."),
                         model.options.powerOffWhenRemoved, model.setPowerOffWhenRemoved)
-                setting("Deixa passar les veus quan parles", "Pausa la música i activa el so ambient. «Silenci» i «Música» ho desactiven.",
+                setting(tr("Deixa passar les veus quan parles"), tr("Pausa la música i activa el so ambient. «Silenci» i «Música» ho desactiven."),
                         model.options.speakToChat, model.setSpeakToChat)
             }
             if sonyLinked, model.options.voiceGuidance != nil {
-                setting("Avisos de veu en canviar de mode", "Diuen «Noise canceling», «Ambient sound»… Si l'apagues, canvien de mode sense parlar.",
+                setting(tr("Avisos de veu en canviar de mode"), tr("Diuen «Noise canceling», «Ambient sound»… Si l'apagues, canvien de mode sense parlar."),
                         model.options.voiceGuidance, model.setVoiceGuidance)
             }
-            setting("Avisa'm si la bateria és baixa", "Una notificació quan un auricular, l'estoig o un altaveu baixa del 20 %.",
+            setting(tr("Avisa'm si la bateria és baixa"), tr("Una notificació quan un auricular, l'estoig o un altaveu baixa del 20 %."),
                     model.batteryAlerts) { model.batteryAlerts = $0 }
-            setting("Silencia el Mac si es desconnecten", "En desar-los a l'estoig, el so no salta als altaveus.",
+            setting(tr("Silencia el Mac si es desconnecten"), tr("En desar-los a l'estoig, el so no salta als altaveus."),
                     model.muteOnDisconnect) { model.muteOnDisconnect = $0 }
         }
     }
@@ -1105,7 +1117,7 @@ private struct PresetButton: View {
                     .background(selected ? AnyShapeStyle(Theme.equalizer.gradient)
                                          : AnyShapeStyle(Color.primary.opacity(hover.active ? 0.16 : 0.08)),
                                 in: Circle())
-                Text(preset.name)
+                Text(loc(preset.name))
                     .font(.system(size: 10.5, weight: selected ? .semibold : .regular))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
@@ -1115,8 +1127,8 @@ private struct PresetButton: View {
         }
         .buttonStyle(.plain)
         .onHover { hover.active = $0 }
-        .help(preset.detail)
-        .accessibilityLabel(preset.name)
+        .help(loc(preset.detail))
+        .accessibilityLabel(loc(preset.name))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
@@ -1177,7 +1189,7 @@ private struct Fold<Content: View>: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(title)
-                .accessibilityValue(expanded ? "Desplegat, \(summary)" : "Plegat, \(summary)")
+                .accessibilityValue(expanded ? tr("Desplegat, \(summary)") : tr("Plegat, \(summary)"))
                 if let toggle {
                     Toggle(title, isOn: toggle).toggleStyle(.switch).controlSize(.small).labelsHidden()
                 }
@@ -1214,7 +1226,7 @@ private struct RowHeader<Leading: View, Trailing: View>: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(name)
-            .accessibilityHint(expanded ? "Plega" : "Desplega")
+            .accessibilityHint(expanded ? tr("Plega") : tr("Desplega"))
             trailing()
         }
     }
@@ -1232,9 +1244,9 @@ private struct AppRow: View {
     private var caption: String {
         let sound = sound.wrappedValue
         let style = appStyles.indices.contains(sound.style) && sound.style != 0
-            ? appStyles[sound.style].name + (model.isAutomatic(app) ? " (automàtic)" : "") : nil
-        let level = sound.muted ? "Silenciada" : "\(Int((sound.volume * 100).rounded())) %"
-        return [level, style, app.playing ? "Sonant" : nil].compactMap { $0 }.joined(separator: " · ")
+            ? loc(appStyles[sound.style].name) + (model.isAutomatic(app) ? tr(" (automàtic)") : "") : nil
+        let level = sound.muted ? tr("Silenciada") : tr("\(Int((sound.volume * 100).rounded())) %")
+        return [level, style, app.playing ? tr("Sonant") : nil].compactMap { $0 }.joined(separator: " · ")
     }
 
     var body: some View {
@@ -1249,22 +1261,22 @@ private struct AppRow: View {
                         .foregroundStyle(muted ? Color.red : .secondary).frame(width: 24, height: 24)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(muted ? "Torna a sentir \(app.name)" : "Silencia \(app.name)")
+                .accessibilityLabel(muted ? tr("Torna a sentir \(app.name)") : tr("Silencia \(app.name)"))
             }
             if expanded {
                 HStack(spacing: 8) {
-                    Text("Volum").font(.caption).foregroundStyle(.secondary).frame(width: 44, alignment: .leading)
+                    Text(tr("Volum")).font(.caption).foregroundStyle(.secondary).frame(width: 44, alignment: .leading)
                     Slider(value: Binding(get: { sound.wrappedValue.volume },
                                           set: { sound.wrappedValue.volume = ($0 * 20).rounded() / 20 }), in: 0...2)
-                        .accessibilityLabel("Volum de \(app.name)")
-                    Text("\(Int((sound.wrappedValue.volume * 100).rounded())) %")
+                        .accessibilityLabel(tr("Volum de \(app.name)"))
+                    Text(tr("\(Int((sound.wrappedValue.volume * 100).rounded())) %"))
                         .font(.caption.monospacedDigit()).frame(width: 42, alignment: .trailing)
                 }
                 .opacity(muted ? 0.5 : 1)
                 HStack(spacing: 8) {
-                    Text("Estil").font(.caption).foregroundStyle(.secondary).frame(width: 44, alignment: .leading)
-                    Picker("Estil", selection: sound.style) {
-                        ForEach(appStyles.indices, id: \.self) { Text(appStyles[$0].name).tag($0) }
+                    Text(tr("Estil")).font(.caption).foregroundStyle(.secondary).frame(width: 44, alignment: .leading)
+                    Picker(tr("Estil"), selection: sound.style) {
+                        ForEach(appStyles.indices, id: \.self) { Text(loc(appStyles[$0].name)).tag($0) }
                     }
                     .pickerStyle(.menu)
                     .labelsHidden()
@@ -1273,7 +1285,7 @@ private struct AppRow: View {
                 }
                 let others = model.outputs.filter(model.isActive)
                 if !model.sameEverywhere && others.count > 1 {
-                    Text("On sona").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(tr("On sona")).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible())], spacing: 6) {
                         ForEach(others, id: \.uid) { output in
                             let route = model.route(output)
@@ -1303,10 +1315,10 @@ private struct OutputRow: View {
 
     private var caption: String {
         let headphone = model.assignedHeadphone(output)
-        let correction = headphone.map { [HeadphoneModel.other.id, HeadphoneModel.otherSony.id].contains($0.id) ? "Ajustos propis" : $0.name }
-        let volume = model.isActive(output) ? output.volume.map { "\(Int(($0 * 100).rounded())) %" } : nil
+        let correction = headphone.map { [HeadphoneModel.other.id, HeadphoneModel.otherSony.id].contains($0.id) ? tr("Ajustos propis") : loc($0.name) }
+        let volume = model.isActive(output) ? output.volume.map { tr("\(Int(($0 * 100).rounded())) %") } : nil
         let battery = model.battery(output).map { "🔋 \($0)" }
-        return [model.isMain(output) ? "Principal" : nil, correction, volume, battery].compactMap { $0 }.joined(separator: " · ")
+        return [model.isMain(output) ? tr("Principal") : nil, correction, volume, battery].compactMap { $0 }.joined(separator: " · ")
     }
 
     var body: some View {
@@ -1322,32 +1334,32 @@ private struct OutputRow: View {
                     .accessibilityHidden(true)
             } trailing: {
                 if !model.isMain(output) {
-                    Toggle("Sona també a \(output.name)", isOn: route.active).toggleStyle(.switch)
+                    Toggle(tr("Sona també a \(output.name)"), isOn: route.active).toggleStyle(.switch)
                         .controlSize(.small).labelsHidden()
                 }
             }
             if expanded {
                 if active, let volume = output.volume {
                     HStack(spacing: 8) {
-                        Text("Volum").font(.caption).foregroundStyle(.secondary).frame(width: 44, alignment: .leading)
+                        Text(tr("Volum")).font(.caption).foregroundStyle(.secondary).frame(width: 44, alignment: .leading)
                         Slider(value: Binding(get: { volume }, set: { model.setVolume($0, output) }), in: 0...1)
-                            .accessibilityLabel("Volum de \(output.name)")
-                        Text("\(Int((volume * 100).rounded())) %").font(.caption.monospacedDigit())
+                            .accessibilityLabel(tr("Volum de \(output.name)"))
+                        Text(tr("\(Int((volume * 100).rounded())) %")).font(.caption.monospacedDigit())
                             .frame(width: 42, alignment: .trailing)
                     }
                 }
                 if !active {
-                    Text("Activa-la per sentir-hi el so.").font(.caption).foregroundStyle(.secondary)
+                    Text(tr("Activa-la per sentir-hi el so.")).font(.caption).foregroundStyle(.secondary)
                 }
             }
             if active && !model.sameEverywhere {
                 HStack {
-                    Text("Què hi sona").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(tr("Què hi sona")).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     Spacer()
                     if route.wrappedValue.all && route.wrappedValue.exceptions.isEmpty {
-                        Text("Tot").font(.caption).foregroundStyle(.secondary)
+                        Text(tr("Tot")).font(.caption).foregroundStyle(.secondary)
                     } else {
-                        Button("Posa-ho tot") { route.wrappedValue.setRest(true, keeping: []) }
+                        Button(tr("Posa-ho tot")) { route.wrappedValue.setRest(true, keeping: []) }
                             .buttonStyle(.link).font(.caption)
                     }
                 }
@@ -1357,7 +1369,7 @@ private struct OutputRow: View {
                             route.wrappedValue.set(app.id, included: !route.wrappedValue.includes(app.id))
                         }
                     }
-                    TrackChip(name: "La resta", path: nil, on: route.wrappedValue.all) {
+                    TrackChip(name: tr("La resta"), path: nil, on: route.wrappedValue.all) {
                         route.wrappedValue.setRest(!route.wrappedValue.all, keeping: model.apps.map(\.id))
                     }
                 }
@@ -1365,11 +1377,11 @@ private struct OutputRow: View {
             if expanded {
                 HStack(spacing: 8) {
                     if active {
-                        Button("Ajusta'n el so") { model.focus(output); model.tab = .sound }
+                        Button(tr("Ajusta'n el so")) { model.focus(output); model.tab = .sound }
                             .controlSize(.small)
                     }
                     if !model.isMain(output) {
-                        Button("Fes-la principal") { output.makeDefault() }.controlSize(.small)
+                        Button(tr("Fes-la principal")) { output.makeDefault() }.controlSize(.small)
                     }
                 }
             }
@@ -1437,8 +1449,8 @@ private struct ResizeHandle: View {
                     height = min(max(base + gesture.translation.height, 300), limit)
                 }
                 .onEnded { _ in drag.value = nil })
-            .help("Arrossega per fer el panell més alt o més baix")
-            .accessibilityLabel("Alçada del panell")
+            .help(tr("Arrossega per fer el panell més alt o més baix"))
+            .accessibilityLabel(tr("Alçada del panell"))
             .accessibilityAdjustableAction { direction in
                 height = direction == .increment ? height + 60 : max(height - 60, 300)
             }
@@ -1531,10 +1543,10 @@ private struct ToneSlider: View {
             })
             Text(name).font(.system(size: compact ? 9.5 : 11)).lineLimit(1).fixedSize()
         }
-        .help("Doble clic per tornar a 0")
+        .help(tr("Doble clic per tornar a 0"))
         .accessibilityElement()
-        .accessibilityLabel(unit.isEmpty ? name : "\(name) \(unit)")
-        .accessibilityValue(String(format: "%+.1f decibels", value))
+        .accessibilityLabel(unit.isEmpty ? name : tr("\(name) \(unit)"))
+        .accessibilityValue(String(format: tr("%+.1f decibels"), value))
         .accessibilityAdjustableAction { set(value + ($0 == .increment ? 0.5 : -0.5)) }
     }
 }
@@ -1551,7 +1563,7 @@ private struct ShortcutButton: View {
         Button {
             if recording { stop() } else { start() }
         } label: {
-            Text(recording ? "Prem-la…" : model.shortcut(command).text)
+            Text(recording ? tr("Prem-la…") : model.shortcut(command).text)
                 .font(.callout.monospaced().weight(.medium))
                 .frame(minWidth: 70)
                 .padding(.horizontal, 8).padding(.vertical, 3)
@@ -1559,7 +1571,7 @@ private struct ShortcutButton: View {
                             in: RoundedRectangle(cornerRadius: 6))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Drecera per a \(command.name): \(model.shortcut(command).text). Clica per canviar-la.")
+        .accessibilityLabel(tr("Drecera per a \(command.name): \(model.shortcut(command).text). Clica per canviar-la."))
         .onDisappear { if recording { stop() } }
     }
 
@@ -1647,10 +1659,10 @@ private struct LineEQ: View {
             }
             .padding(.horizontal, -12)
         }
-        .help("Arrossega cada punt amunt o avall. Doble clic: tot a 0.")
+        .help(tr("Arrossega cada punt amunt o avall. Doble clic: tot a 0."))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Corba de l'equalitzador")
-        .accessibilityValue(zip(names, values).map { "\($0) \(Int($1)) dB" }.joined(separator: ", "))
+        .accessibilityLabel(tr("Corba de l'equalitzador"))
+        .accessibilityValue(zip(names, values).map { tr("\($0) \(Int($1)) dB") }.joined(separator: ", "))
     }
 
     /// Una corba suau que passa per tots els punts.

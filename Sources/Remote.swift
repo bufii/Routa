@@ -14,20 +14,20 @@ final class TapControl {
 
         var name: String {
             switch self {
-            case .next: return "Cançó següent"
-            case .previous: return "Cançó anterior"
-            case .restart: return "Torna a començar la cançó"
-            case .back: return "Enrere 10 segons"
-            case .forward: return "Endavant 10 segons"
-            case .repeatOne: return "Bucle de la cançó (activa/desactiva)"
-            case .shuffle: return "Aleatori (activa/desactiva)"
-            case .playPause: return "Pausa o reprèn"
-            case .volumeUp: return "Apuja el volum"
-            case .volumeDown: return "Abaixa el volum"
-            case .noise: return "Canvia el mode de soroll"
-            case .cancelling: return "Cancel·lació ↔ ambient"
-            case .boost: return "Volum extra (activa/desactiva)"
-            case .nothing: return "Res"
+            case .next: return tr("Cançó següent")
+            case .previous: return tr("Cançó anterior")
+            case .restart: return tr("Torna a començar la cançó")
+            case .back: return tr("Enrere 10 segons")
+            case .forward: return tr("Endavant 10 segons")
+            case .repeatOne: return tr("Bucle de la cançó (activa/desactiva)")
+            case .shuffle: return tr("Aleatori (activa/desactiva)")
+            case .playPause: return tr("Pausa o reprèn")
+            case .volumeUp: return tr("Apuja el volum")
+            case .volumeDown: return tr("Abaixa el volum")
+            case .noise: return tr("Canvia el mode de soroll")
+            case .cancelling: return tr("Cancel·lació ↔ ambient")
+            case .boost: return tr("Volum extra (activa/desactiva)")
+            case .nothing: return tr("Res")
             }
         }
 
@@ -36,14 +36,14 @@ final class TapControl {
     }
 
     enum Side: String, CaseIterable { case left, right
-        var name: String { self == .left ? "Esquerre" : "Dret" }
+        var name: String { self == .left ? tr("Esquerre") : tr("Dret") }
     }
 
     struct Gesture: Hashable {
         let side: Side
         let count: Int
         var key: String { "\(side.rawValue).\(count)" }
-        var name: String { "\(side.name), \(count == 1 ? "1 toc" : "\(count) tocs")" }
+        var name: String { count == 1 ? tr("\(side.name), 1 toc") : tr("\(side.name), \(count) tocs") }
     }
 
     /// El que fan els auriculars sense l'app: la base de cada costat.
